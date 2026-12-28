@@ -3,6 +3,8 @@ import { Promo } from "./Promo";
 import { DigitaiflowPromo } from "./Digitaiflow";
 import { DURACION, Ensenanza } from "./ensenanzas/Ensenanza";
 import { ansiedad } from "./ensenanzas/episodios";
+import { Cansado } from "./cansado/Cansado";
+import { TOTAL_SEGUNDOS } from "./cansado/duraciones";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -27,6 +29,15 @@ export const RemotionRoot: React.FC = () => (
       component={Ensenanza}
       defaultProps={{ ep: ansiedad, audio: "soundtrack-ensenanza.wav" }}
       durationInFrames={DURACION}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="CansadoDeCargarlo"
+      component={Cansado}
+      defaultProps={{ musica: true }}
+      durationInFrames={TOTAL_SEGUNDOS * 30}
       fps={30}
       width={1080}
       height={1920}
