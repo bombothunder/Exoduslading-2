@@ -36,7 +36,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition
       id="CansadoDeCargarlo"
       component={Cansado}
-      defaultProps={{ musica: true, personaje: false }}
+      defaultProps={{ musica: true, personaje: false, voz: true }}
       durationInFrames={TOTAL_SEGUNDOS * 30}
       fps={30}
       width={1080}
@@ -45,7 +45,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition
       id="CansadoConPersonaje"
       component={Cansado}
-      defaultProps={{ musica: true, personaje: true }}
+      defaultProps={{ musica: true, personaje: true, voz: true }}
       durationInFrames={TOTAL_SEGUNDOS * 30}
       fps={30}
       width={1080}
