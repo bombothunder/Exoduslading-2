@@ -1,0 +1,224 @@
+// Música y efectos de sonido del video final de "Cansado de cargarlo todo".
+// Todo sintetizado con código (sin samples externos, libre de derechos).
+// Los tiempos salen de src/cansado/final/linea.json, el mismo archivo que usa el video.
+// Uso: node scripts/make-audio-final.mjs → public/musica-final.wav y public/efectos-final.wav
+import { readFileSync, writeFileSync } from "node:fs";
+
+const linea = JSON.parse(readFileSync(new URL("../src/cansado/final/linea.json", import.meta.url)));
+const E = linea.eventos;
+const SR = 44100;
+const DUR = linea.total;
+const N = Math.ceil(SR * DUR);
+
+const pista = () => ({ L: new Float32Array(N), R: new Float32Array(N) });
+const musica = pista();
+const efectos = pista();
+
+const rand = (() => {
+  let s = 13572468;
+  return () => ((s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff) * 2 - 1;
+})();
+const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+const k = (t, pts) => {
+  if (t <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) {
+    if (t <= pts[i][0]) {
+      const [t0, v0] = pts[i - 1];
+      const [t1, v1] = pts[i];
+      return v0 + ((v1 - v0) * (t - t0)) / (t1 - t0);
+    }
+  }
+  return pts[pts.length - 1][1];
+};
+
+function add(p, t0, len, fn, pan = 0, gain = 1) {
+  const start = Math.floor(t0 * SR);
+  const n = Math.floor(len * SR);
+  const gl = gain * Math.cos(((pan + 1) * Math.PI) / 4);
+  const gr = gain * Math.sin(((pan + 1) * Math.PI) / 4);
+  for (let i = 0; i < n; i++) {
+    const idx = start + i;
+    if (idx < 0 || idx >= N) continue;
+    const v = fn(i / SR);
+    p.L[idx] += v * gl;
+    p.R[idx] += v * gr;
+  }
+}
+
+// ---------- instrumentos ----------
+function pad(p, t0, len, midis, g, brillo) {
+  midis.forEach((m, kk) => {
+    [-0.09, 0.09].forEach((det, j) => {
+      const f = mtof(m + det);
+      let lp = 0;
+      add(p, t0, len, (t) => {
+        const saw = 2 * ((f * t + kk * 0.23 + j * 0.41) % 1) - 1;
+        lp += brillo * (saw - lp);
+        return lp * Math.min(1, t / 1.2) * Math.min(1, (len - t) / 1.2);
+      }, j === 0 ? -0.7 : 0.7, g);
+    });
+  });
+}
+function piano(p, t0, midi, g, pan = 0, len = 3.5) {
+  const f = mtof(midi);
+  add(p, t0, len, (t) => {
+    let v = 0;
+    [1, 2, 3, 4].forEach((h, i) => {
+      v += (Math.sin(2 * Math.PI * f * h * 1.0006 ** i * t) * Math.exp(-t * (1.2 + i * 1.1))) / (h * 1.4);
+    });
+    return v * Math.min(1, t * 400);
+  }, pan, g);
+}
+function campana(p, t0, midi, g, pan = 0) {
+  const f = mtof(midi);
+  add(p, t0, 2.2, (t) => (Math.sin(2 * Math.PI * f * t) + 0.4 * Math.sin(2 * Math.PI * f * 2.76 * t) * Math.exp(-t * 4)) * Math.exp(-t * 2.2) * Math.min(1, t * 800), pan, g);
+}
+function golpeGrave(p, t0, g, f0 = 70, f1 = 38, dur = 0.7) {
+  let fase = 0;
+  add(p, t0, dur, (t) => {
+    const f = f1 + (f0 - f1) * Math.exp(-t * 9);
+    fase += (2 * Math.PI * f) / SR;
+    return Math.sin(fase) * Math.exp(-t * 5.5) * Math.min(1, t * 600);
+  }, 0, g);
+  let lp = 0;
+  add(p, t0, 0.12, (t) => {
+    lp += 0.12 * (rand() - lp);
+    return lp * 3 * Math.exp(-t * 35);
+  }, 0, g * 0.8);
+}
+function pop(p, t0, g, pan = 0) {
+  let fase = 0;
+  add(p, t0, 0.12, (t) => {
+    const f = 520 + 700 * Math.exp(-t * 40);
+    fase += (2 * Math.PI * f) / SR;
+    return Math.sin(fase) * Math.exp(-t * 28) * Math.min(1, t * 2000);
+  }, pan, g);
+}
+function ruido(p, t0, len, { desde, hasta, forma, g, pan = 0 }) {
+  // ruido filtrado con un pasabanda que barre de `desde` a `hasta` Hz
+  let lp1 = 0;
+  let lp2 = 0;
+  add(p, t0, len, (t) => {
+    const x = t / len;
+    const fc = desde * Math.pow(hasta / desde, x);
+    const a = Math.min(0.99, (2 * Math.PI * fc) / SR);
+    lp1 += a * (rand() - lp1);
+    lp2 += a * 0.5 * (lp1 - lp2);
+    return (lp1 - lp2) * forma(x) * 2.5;
+  }, pan, g);
+}
+function brillo(p, t0, g) {
+  [84, 88, 91, 96, 100].forEach((m, i) => campana(p, t0 + i * 0.07, m, g * (1 - i * 0.1), i % 2 ? 0.5 : -0.5));
+}
+
+// ---------- música ----------
+// Fa – Do/Mi – Rem – Sib, 4 s por acorde, desde que arranca "quédate"
+const ACORDES = [
+  { bajo: 41, pad: [53, 57, 60, 65], mel: [69, 72, 77] },
+  { bajo: 40, pad: [52, 55, 60, 64], mel: [67, 72, 76] },
+  { bajo: 38, pad: [50, 57, 62, 65], mel: [69, 74, 77] },
+  { bajo: 34, pad: [50, 53, 58, 62], mel: [65, 70, 74] },
+];
+const CH = 4;
+const base = pista();
+for (let n = 0; E.quedate + n * CH < DUR; n++) {
+  const t0 = E.quedate + n * CH;
+  const a = ACORDES[n % 4];
+  const luz = t0 >= E.lago - 1;
+  const intensidad = luz ? 1 : 0.7;
+  pad(base, t0, CH + 1.2, a.pad, 0.035 * intensidad, 0.02 + 0.02 * intensidad);
+  piano(base, t0, a.bajo, 0.15 * intensidad, 0, 4);
+  const notas = luz ? [0, 1, 2, 1] : [0, 2];
+  notas.forEach((nn, i) => piano(base, t0 + 0.4 + i * (CH / notas.length), a.mel[nn] + (luz ? 12 : 0), 0.07 * intensidad, i % 2 ? 0.4 : -0.4));
+}
+// volumen de la música a lo largo del video: silencios y caídas que marcan los golpes
+const volumen = (t) =>
+  k(t, [
+    [E.quedate, 0],
+    [E.quedate + 0.6, 0.8],
+    [E.versiculo, 1],
+    [E.noDijo - 0.02, 1],
+    [E.noDijo, 0],
+    [E.noDijo + 0.3, 0],
+    [E.noDijo + 0.6, 0.3],
+    [E.negro - 0.05, 0.3],
+    [E.negro, 0],
+    [E.lago - 0.01, 0],
+    [E.lago + 0.3, 1],
+    [E.repite - 0.2, 1],
+    [E.repite + 0.4, 0.45],
+    [E.vuelan - 0.3, 0.45],
+    [E.vuelan + 0.5, 1],
+    [E.amen - 0.05, 1],
+    [E.amen, 0],
+    [E.acorde - 0.01, 0],
+    [E.acorde, 0.8],
+    [DUR - 1.6, 0.8],
+    [DUR, 0],
+  ]);
+for (let i = 0; i < N; i++) {
+  const v = volumen(i / SR);
+  musica.L[i] += base.L[i] * v;
+  musica.R[i] += base.R[i] * v;
+}
+// tensión grave mientras está el cartel "arréglalo primero"
+add(musica, E.noDijo + 0.3, E.negro - E.noDijo - 0.3, (t) => {
+  const len = E.negro - E.noDijo - 0.3;
+  return (Math.sin(2 * Math.PI * 55 * t) + 0.5 * Math.sin(2 * Math.PI * 58.3 * t)) * Math.min(1, t / 0.5) * Math.min(1, (len - t) / 0.1);
+}, 0, 0.08);
+// acorde final después del silencio del "amén"
+[41, 53, 57, 60, 65, 69, 72].forEach((m, i) => piano(musica, E.acorde + i * 0.03, m, 0.13, i % 2 ? 0.3 : -0.3, 5));
+pad(musica, E.acorde, 4, [53, 57, 60, 65], 0.04, 0.03);
+
+// ---------- efectos ----------
+ruido(efectos, 0, 0.32, { desde: 300, hasta: 2500, forma: (x) => x * x, g: 0.35 }); // la mochila cae
+golpeGrave(efectos, 0.32, 0.9); // golpe de la mochila
+E.cargas.forEach((t, i) => pop(efectos, t, 0.45, [-0.4, 0.4, -0.2, 0.2][i])); // una etiqueta por carga
+pop(efectos, E.quedate + 0.5, 0.25);
+campana(efectos, E.versoFin, 88, 0.12); // "Mateo 11:28"
+golpeGrave(efectos, E.noDijo, 1, 90, 34, 1.1); // "Jesús NO dijo"
+golpeGrave(efectos, E.sello, 0.7, 120, 60, 0.4); // sello
+ruido(efectos, E.sello, 0.05, { desde: 1500, hasta: 3000, forma: (x) => 1 - x, g: 0.5 });
+ruido(efectos, E.tachado, 0.28, { desde: 1800, hasta: 6000, forma: (x) => (0.6 + 0.4 * Math.sin(x * 60)) * (1 - x * 0.5), g: 0.5 }); // tachado
+brillo(efectos, E.lago, 0.14); // destello de la estrella
+ruido(efectos, E.camina - 0.1, 0.7, { desde: 400, hasta: 1600, forma: (x) => Math.sin(Math.PI * x), g: 0.3 }); // whoosh
+golpeGrave(efectos, E.repite, 0.35, 70, 45, 0.6);
+// subida mientras vuelan las cargas, y la suelta
+ruido(efectos, E.vuelan - 0.3, E.suelta + 0.3 - E.vuelan, { desde: 300, hasta: 5000, forma: (x) => x * x, g: 0.4 });
+[0, 1, 2, 3].forEach((i) => campana(efectos, E.vuelan + i * 0.3, 84 + i * 3, 0.1, i % 2 ? 0.4 : -0.4));
+golpeGrave(efectos, E.suelta + 0.3, 0.45, 60, 40, 0.9);
+brillo(efectos, E.suelta + 2.3, 0.16); // la mochila llega a la estrella
+pop(efectos, E.cuarto + 1.4, 0.3); // "escribe AMÉN"
+
+// ---------- exportar ----------
+function guardar(p, nombre, techo) {
+  let pico = 0;
+  for (let i = 0; i < N; i++) {
+    p.L[i] = Math.tanh(p.L[i] * 1.2);
+    p.R[i] = Math.tanh(p.R[i] * 1.2);
+    pico = Math.max(pico, Math.abs(p.L[i]), Math.abs(p.R[i]));
+  }
+  const norm = techo / pico;
+  const buf = Buffer.alloc(44 + N * 4);
+  buf.write("RIFF", 0);
+  buf.writeUInt32LE(36 + N * 4, 4);
+  buf.write("WAVE", 8);
+  buf.write("fmt ", 12);
+  buf.writeUInt32LE(16, 16);
+  buf.writeUInt16LE(1, 20);
+  buf.writeUInt16LE(2, 22);
+  buf.writeUInt32LE(SR, 24);
+  buf.writeUInt32LE(SR * 4, 28);
+  buf.writeUInt16LE(4, 32);
+  buf.writeUInt16LE(16, 34);
+  buf.write("data", 36);
+  buf.writeUInt32LE(N * 4, 40);
+  for (let i = 0; i < N; i++) {
+    buf.writeInt16LE(Math.round(p.L[i] * norm * 32767), 44 + i * 4);
+    buf.writeInt16LE(Math.round(p.R[i] * norm * 32767), 46 + i * 4);
+  }
+  writeFileSync(new URL(`../public/${nombre}`, import.meta.url), buf);
+  console.log(`public/${nombre} listo`);
+}
+guardar(musica, "musica-final.wav", 0.8);
+guardar(efectos, "efectos-final.wav", 0.9);

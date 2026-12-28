@@ -1,5 +1,11 @@
 import { interpolate } from "remotion";
-import { inicio } from "./duraciones";
+import linea from "./final/linea.json";
+
+// Todos los tiempos del video final están en final/linea.json (en segundos).
+// El video y el generador de música y efectos (scripts/make-audio-final.mjs) leen el mismo archivo.
+export const E = linea.eventos;
+export const TOTAL = linea.total;
+export const VOZ = linea.voz;
 
 // Interpola por segundos absolutos, con extremos fijos
 export const k = (t: number, puntos: [number, number][]) =>
@@ -12,29 +18,18 @@ export const k = (t: number, puntos: [number, number][]) =>
 
 export const suave = (x: number) => x * x * (3 - 2 * x);
 
-// Momentos clave del video (en segundos), atados a DURACIONES
-export const momentos = () => {
-  const vers = inicio("versiculo");
-  const arr = inicio("arreglalo");
-  const como = inicio("comoEstas");
-  const desc = inicio("descanso");
-  const ent = inicio("entrega");
-  const cie = inicio("cierre");
-  return { vers, arr, como, desc, ent, cie, suelta: ent + 1.8 };
-};
-
-// Cambios de escenario: ciudad → lago (con "ven así como estás") → cuarto (cierre)
-export const CRUCE = 0.6; // medio cruce, en segundos
+// Cambios de escenario: ciudad → lago (corte durante el negro) → cuarto (fundido)
+export const CRUCE_LAGO = 0.2;
+export const CRUCE_CUARTO = 0.5;
 
 // Cuánto camina el hombre en la ciudad (0 = quieto, 1 = paso normal)
-export const caminarCiudad = (t: number) => {
-  const { vers } = momentos();
-  return k(t, [
-    [0, 1],
-    [vers + 0.3, 1],
-    [vers + 1.3, 0],
+export const caminarCiudad = (t: number) =>
+  k(t, [
+    [0.4, 0],
+    [0.9, 1],
+    [E.versiculo + 0.2, 1],
+    [E.versiculo + 1, 0],
   ]);
-};
 
 // Segundos de caminata acumulados hasta `t` (para mover el fondo de la ciudad)
 export const recorrido = (t: number, fps: number) => {

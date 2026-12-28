@@ -1,25 +1,23 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { CRUCE, k, momentos } from "../tiempo";
+import { CRUCE_CUARTO, CRUCE_LAGO, E, k } from "../tiempo";
 import { Ciudad } from "./Ciudad";
 import { Cuarto } from "./Cuarto";
 import { Lago } from "./Lago";
 
 // Escenarios del video y sus cambios:
-// ciudad (gancho → arréglalo), lago (ven así como estás → entrega), cuarto (cierre).
+// ciudad (gancho → arréglalo), lago (ven así como estás → amén), cuarto (llamado final).
 export const Escenarios: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const { como, cie } = momentos();
-
   const ciudad = k(t, [
-    [como - CRUCE, 1],
-    [como + CRUCE, 0],
+    [E.lago - CRUCE_LAGO, 1],
+    [E.lago, 0],
   ]);
   const cuarto = k(t, [
-    [cie - CRUCE, 0],
-    [cie + CRUCE, 1],
+    [E.cuarto - CRUCE_CUARTO, 0],
+    [E.cuarto + CRUCE_CUARTO, 1],
   ]);
 
   return (

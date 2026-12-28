@@ -5,6 +5,8 @@ import { DURACION, Ensenanza } from "./ensenanzas/Ensenanza";
 import { ansiedad } from "./ensenanzas/episodios";
 import { Cansado } from "./cansado/Cansado";
 import { TOTAL_SEGUNDOS } from "./cansado/duraciones";
+import { CansadoFinal } from "./cansado/final/Final";
+import { TOTAL } from "./cansado/tiempo";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -52,10 +54,10 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
     />
     <Composition
-      id="CansadoEscenarios"
-      component={Cansado}
-      defaultProps={{ musica: true, personaje: false, voz: true, escenarios: true }}
-      durationInFrames={TOTAL_SEGUNDOS * 30}
+      id="CansadoFinal"
+      component={CansadoFinal}
+      defaultProps={{ musica: true, voz: true, efectos: true }}
+      durationInFrames={Math.round(TOTAL * 30)}
       fps={30}
       width={1080}
       height={1920}

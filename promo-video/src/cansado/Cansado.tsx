@@ -10,9 +10,6 @@ import { DURACIONES } from "./duraciones";
 import { Diseno } from "./Entrada";
 import { Fondo } from "./Fondo";
 import { Personaje } from "./Personaje";
-import { Hombre } from "./Hombre";
-import { Jesus } from "./Jesus";
-import { Escenarios } from "./escenarios/Escenarios";
 import { Voz } from "./Voz";
 import { Arreglalo } from "./escenas/Arreglalo";
 import { Cierre } from "./escenas/Cierre";
@@ -22,24 +19,17 @@ import { Entrega } from "./escenas/Entrega";
 import { Gancho } from "./escenas/Gancho";
 import { Versiculo } from "./escenas/Versiculo";
 
-// escenarios: personajes con sombreado suave (el hombre y Jesús) sobre ciudad, lago y cuarto
-export type CansadoProps = { musica: boolean; personaje: boolean; voz: boolean; escenarios?: boolean };
+export type CansadoProps = { musica: boolean; personaje: boolean; voz: boolean };
 
 // Volumen de la música cuando hay narración, para que la voz se entienda
 const MUSICA_BAJO_VOZ = 0.35;
 
-export const Cansado: React.FC<CansadoProps> = ({ musica, personaje, voz, escenarios = false }) => {
+export const Cansado: React.FC<CansadoProps> = ({ musica, personaje, voz }) => {
   const { fps } = useVideoConfig();
   return (
     <AbsoluteFill>
-      {escenarios ? <Escenarios /> : <Fondo />}
-      {escenarios && (
-        <>
-          <Jesus />
-          <Hombre />
-        </>
-      )}
-      {personaje && !escenarios && (
+      <Fondo />
+      {personaje && (
         <div
           style={{
             position: "absolute",
@@ -53,7 +43,7 @@ export const Cansado: React.FC<CansadoProps> = ({ musica, personaje, voz, escena
           <Personaje />
         </div>
       )}
-      <Diseno.Provider value={personaje || escenarios ? "arriba" : "centro"}>
+      <Diseno.Provider value={personaje ? "arriba" : "centro"}>
         <Series>
           <Series.Sequence durationInFrames={DURACIONES.gancho * fps}>
             <Gancho />

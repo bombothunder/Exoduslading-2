@@ -1,8 +1,8 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { ESCALA, JESUS_X, k, momentos, SUELO } from "./tiempo";
+import { E, ESCALA, JESUS_X, k, SUELO } from "./tiempo";
 
-// Jesús en la orilla del lago, bajo la estrella. Aparece con "ven así como estás"
+// Jesús en la orilla del lago, bajo la estrella. Aparece con el destello de "ven así como estás"
 // y abre los brazos para recibir al hombre.
 
 const LINEA = "#2a1d17";
@@ -18,19 +18,17 @@ export const Jesus: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const { como, cie } = momentos();
-
   const opacidad = k(t, [
-    [como + 0.3, 0],
-    [como + 2, 1],
-    [cie - 0.6, 1],
-    [cie, 0],
+    [E.lago, 0],
+    [E.lago + 0.5, 1],
+    [E.cuarto - 0.5, 1],
+    [E.cuarto, 0],
   ]);
   if (opacidad <= 0) return null;
 
   const abrir = k(t, [
-    [como + 1, 0],
-    [como + 2.6, 1],
+    [E.lago + 0.3, 0],
+    [E.lago + 1.5, 1],
   ]);
   const brazo = 58 * abrir + Math.sin(t * 1.8) * 4 * abrir;
   const respiro = 1 + Math.sin(t * 2) * 0.008;

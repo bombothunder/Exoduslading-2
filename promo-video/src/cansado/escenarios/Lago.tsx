@@ -1,19 +1,18 @@
 import React from "react";
 import { random, useCurrentFrame, useVideoConfig } from "remotion";
-import { ESTRELLA, k, momentos } from "../tiempo";
+import { E, ESTRELLA, k } from "../tiempo";
 import { Estrellas } from "./Cielo";
 
 // Lago de noche con una estrella brillante que crece hacia el final.
 // La estrella está justo arriba de Jesús y se refleja en el agua.
 
-export const brilloEstrella = (t: number) => {
-  const { como, ent } = momentos();
-  return k(t, [
-    [como, 0.35],
-    [ent, 0.5],
-    [ent + 4, 1],
+export const brilloEstrella = (t: number) =>
+  k(t, [
+    [E.lago, 0.9],
+    [E.lago + 0.8, 0.45],
+    [E.vuelan, 0.55],
+    [E.suelta + 2.5, 1],
   ]);
-};
 
 const ORILLA = "M 0 1640 Q 300 1618 540 1630 Q 800 1644 1080 1622 L 1080 1920 L 0 1920 Z";
 
