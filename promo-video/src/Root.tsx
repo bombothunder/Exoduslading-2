@@ -1,6 +1,8 @@
 import { Composition } from "remotion";
 import { Promo } from "./Promo";
 import { DigitaiflowPromo } from "./Digitaiflow";
+import { DURACION, Ensenanza } from "./ensenanzas/Ensenanza";
+import { ansiedad } from "./ensenanzas/episodios";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -16,6 +18,15 @@ export const RemotionRoot: React.FC = () => (
       id="DigitaiflowPromo"
       component={DigitaiflowPromo}
       durationInFrames={600}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="EnsenanzaAnsiedad"
+      component={Ensenanza}
+      defaultProps={{ ep: ansiedad, audio: "soundtrack-ensenanza.wav" }}
+      durationInFrames={DURACION}
       fps={30}
       width={1080}
       height={1920}
