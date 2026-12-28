@@ -51,5 +51,14 @@ export const RemotionRoot: React.FC = () => (
       width={1080}
       height={1920}
     />
+    <Composition
+      id="CansadoEscenarios"
+      component={Cansado}
+      defaultProps={{ musica: true, personaje: false, voz: true, escenarios: true }}
+      durationInFrames={TOTAL_SEGUNDOS * 30}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
   </>
 );
