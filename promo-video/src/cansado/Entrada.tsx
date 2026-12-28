@@ -32,21 +32,25 @@ export const Entrada: React.FC<{
   );
 };
 
-// Contenedor de escena: centra el contenido dentro del área segura y lo desvanece al final.
+// "centro": el texto ocupa toda la pantalla. "arriba": deja la mitad de abajo libre para el personaje.
+export const Diseno = React.createContext<"centro" | "arriba">("centro");
+
+// Contenedor de escena: ubica el contenido dentro del área segura y lo desvanece al final.
 export const Escena: React.FC<{ duracion: number; children: React.ReactNode }> = ({ duracion, children }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const diseno = React.useContext(Diseno);
   return (
     <div
       style={{
         position: "absolute",
-        inset: 0,
-        padding: "160px 90px",
+        ...(diseno === "arriba" ? { left: 0, right: 0, top: 0, height: 960 } : { inset: 0 }),
+        padding: diseno === "arriba" ? "190px 80px 40px" : "160px 90px",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        gap: 48,
+        gap: diseno === "arriba" ? 32 : 48,
         opacity: interpolate(frame, [(duracion - 0.8) * fps, duracion * fps], [1, 0], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",

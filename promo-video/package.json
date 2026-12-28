@@ -7,7 +7,8 @@
     "render": "remotion render ExodusPromo Renders/exodus-promo.mp4",
     "render:digitaiflow": "remotion render DigitaiflowPromo Renders/digitaiflow-promo.mp4",
     "render:ansiedad": "remotion render EnsenanzaAnsiedad Renders/ensenanza-ansiedad.mp4",
-    "render:cansado": "remotion render CansadoDeCargarlo Renders/cansado-de-cargarlo.mp4"
+    "render:cansado": "remotion render CansadoDeCargarlo Renders/cansado-de-cargarlo.mp4",
+    "render:cansado-personaje": "remotion render CansadoConPersonaje Renders/cansado-con-personaje.mp4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.537",
