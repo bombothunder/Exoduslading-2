@@ -6,6 +6,7 @@ import { ansiedad } from "./ensenanzas/episodios";
 import { Cansado } from "./cansado/Cansado";
 import { TOTAL_SEGUNDOS } from "./cansado/duraciones";
 import { CansadoFinal } from "./cansado/final/Final";
+import { PerfilFoto } from "./cansado/Perfil";
 import { TOTAL } from "./cansado/tiempo";
 
 export const RemotionRoot: React.FC = () => (
@@ -62,5 +63,6 @@ export const RemotionRoot: React.FC = () => (
       width={1080}
       height={1920}
     />
+    <Composition id="PerfilFoto" component={PerfilFoto} defaultProps={{ escala: 2.1, cx: 800, cy: 1215 }} durationInFrames={Math.round(TOTAL * 30)} fps={30} width={1080} height={1080} />
   </>
 );
