@@ -1,10 +1,19 @@
-// Música y efectos de sonido del video final de "Cansado de cargarlo todo".
+// Música y efectos de sonido de un episodio de la serie (mismo guion para todos).
 // Todo sintetizado con código (sin samples externos, libre de derechos).
-// Los tiempos salen de src/cansado/final/linea.json, el mismo archivo que usa el video.
-// Uso: node scripts/make-audio-final.mjs → public/musica-final.wav y public/efectos-final.wav
-import { readFileSync, writeFileSync } from "node:fs";
+// Los tiempos salen de src/cansado/episodios/lineas.json, el mismo archivo que usa el video.
+// Uso: node scripts/make-audio-final.mjs <id> → public/eps/<id>/musica.wav y efectos.wav
+//      (sin <id>, genera todos los episodios)
+import { execFileSync } from "node:child_process";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const linea = JSON.parse(readFileSync(new URL("../src/cansado/final/linea.json", import.meta.url)));
+const lineas = JSON.parse(readFileSync(new URL("../src/cansado/episodios/lineas.json", import.meta.url)));
+const ID = process.argv[2];
+if (!ID) {
+  for (const id of Object.keys(lineas)) execFileSync(process.execPath, [new URL(import.meta.url).pathname, id], { stdio: "inherit" });
+  process.exit(0);
+}
+const linea = lineas[ID];
+mkdirSync(new URL(`../public/eps/${ID}/`, import.meta.url), { recursive: true });
 const E = linea.eventos;
 const SR = 44100;
 const DUR = linea.total;
@@ -175,7 +184,7 @@ ruido(efectos, 0, 0.32, { desde: 300, hasta: 2500, forma: (x) => x * x, g: 0.35 
 golpeGrave(efectos, 0.32, 0.9); // golpe de la mochila
 E.cargas.forEach((t, i) => pop(efectos, t, 0.45, [-0.4, 0.4, -0.2, 0.2][i])); // una etiqueta por carga
 pop(efectos, E.quedate + 0.5, 0.25);
-campana(efectos, E.versoFin, 88, 0.12); // "Mateo 11:28"
+campana(efectos, E.versoFin, 88, 0.12); // aparece la cita del versículo
 golpeGrave(efectos, E.noDijo, 1, 90, 34, 1.1); // "Jesús NO dijo"
 golpeGrave(efectos, E.sello, 0.7, 120, 60, 0.4); // sello
 ruido(efectos, E.sello, 0.05, { desde: 1500, hasta: 3000, forma: (x) => 1 - x, g: 0.5 });
@@ -220,5 +229,5 @@ function guardar(p, nombre, techo) {
   writeFileSync(new URL(`../public/${nombre}`, import.meta.url), buf);
   console.log(`public/${nombre} listo`);
 }
-guardar(musica, "musica-final.wav", 0.8);
-guardar(efectos, "efectos-final.wav", 0.9);
+guardar(musica, `eps/${ID}/musica.wav`, 0.8);
+guardar(efectos, `eps/${ID}/efectos.wav`, 0.9);

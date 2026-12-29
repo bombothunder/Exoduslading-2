@@ -1,7 +1,7 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORES } from "./estilo";
-import { E, ESCALA, ESTRELLA, k, SUELO, suave } from "./tiempo";
+import { CARGAS, E, ESCALA, ESTRELLA, k, SUELO, suave } from "./tiempo";
 
 // Hombre con barba, cabeza grande y sombreado suave.
 // La mochila le cae encima, se le pegan las cargas, camina hacia Jesús en el lago,
@@ -20,7 +20,7 @@ const MOCHILA = "#a0683f";
 const MOCHILA_OSCURA = "#7a4b2b";
 
 // En el mismo orden en que las nombra la voz (ver final/linea.json → cargas)
-export const CARGAS = ["DEUDAS", "CULPA", "MIEDO", "TRABAJO"];
+export { CARGAS };
 
 const MOCHILA_C = { x: -88, y: -290 }; // centro de la mochila, en unidades del dibujo
 const ETIQUETA = { w: 172, h: 52 };
@@ -60,7 +60,7 @@ const Etiqueta: React.FC<{ texto: string; brillo: number }> = ({ texto, brillo }
       />
     )}
     <rect x={-ETIQUETA.w / 2} y={-ETIQUETA.h / 2} width={ETIQUETA.w} height={ETIQUETA.h} rx={14} fill={COLORES.crema} stroke={LINEA} strokeWidth={4} />
-    <text x={0} y={12} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={31} letterSpacing={0.5} fill={LINEA}>
+    <text x={0} y={12} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={Math.min(31, 236 / Math.max(texto.length, 1))} letterSpacing={0.5} fill={LINEA}>
       {texto}
     </text>
   </g>

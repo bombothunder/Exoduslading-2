@@ -1,0 +1,730 @@
+{
+  "cansancio": {
+    "total": 43,
+    "eventos": {
+      "caida": 0,
+      "cargas": [
+        1.9,
+        2.5,
+        3.05,
+        3.55
+      ],
+      "quedate": 4.3,
+      "versiculo": 6.9,
+      "versoVoz": 7.1,
+      "versoFin": 11.2,
+      "noDijo": 12.6,
+      "sello": 13.6,
+      "tachado": 15.4,
+      "negro": 16.6,
+      "lago": 17.1,
+      "camina": 20.6,
+      "noTeToca": 23.2,
+      "repite": 26.6,
+      "entrego": 27.9,
+      "entregoVoz": 28,
+      "entregoFin": 29.9,
+      "vuelan": 29.6,
+      "suelta": 30.8,
+      "amen": 33.6,
+      "acorde": 34.6,
+      "cuarto": 35.2,
+      "guardalo": 39.5,
+      "medio": [
+        17.1,
+        20.6,
+        23.2
+      ]
+    },
+    "voz": [
+      {
+        "archivo": "voz2/01-gancho.mp3",
+        "en": 0.15
+      },
+      {
+        "archivo": "voz2/02-deudas.mp3",
+        "en": 1.9
+      },
+      {
+        "archivo": "voz2/03-culpa.mp3",
+        "en": 2.5
+      },
+      {
+        "archivo": "voz2/04-miedo.mp3",
+        "en": 3.05
+      },
+      {
+        "archivo": "voz2/05-trabajo.mp3",
+        "en": 3.55
+      },
+      {
+        "archivo": "voz2/06-quedate.mp3",
+        "en": 4.3
+      },
+      {
+        "archivo": "voz2/07-versiculo.mp3",
+        "en": 7.1
+      },
+      {
+        "archivo": "voz2/08-nodijo.mp3",
+        "en": 12.7
+      },
+      {
+        "archivo": "voz2/09-arreglalo.mp3",
+        "en": 13.7
+      },
+      {
+        "archivo": "voz2/10-ven.mp3",
+        "en": 17.4
+      },
+      {
+        "archivo": "voz2/11-descanso.mp3",
+        "en": 20.7
+      },
+      {
+        "archivo": "voz2/12-notetoca.mp3",
+        "en": 23.3
+      },
+      {
+        "archivo": "voz2/13-repite.mp3",
+        "en": 26.7
+      },
+      {
+        "archivo": "voz2/14-entrego.mp3",
+        "en": 28
+      },
+      {
+        "archivo": "voz2/15-amen.mp3",
+        "en": 33.8
+      },
+      {
+        "archivo": "voz2/16-cta.mp3",
+        "en": 35.6
+      }
+    ]
+  },
+  "miedo": {
+    "total": 46.3,
+    "eventos": {
+      "caida": 0,
+      "cargas": [
+        1.9,
+        3.01,
+        3.76,
+        4.48
+      ],
+      "quedate": 5.38,
+      "versiculo": 7.97,
+      "versoVoz": 8.17,
+      "versoFin": 14.99,
+      "noDijo": 16.39,
+      "sello": 17.39,
+      "tachado": 19.15,
+      "negro": 20.35,
+      "lago": 20.85,
+      "medio": [
+        20.85,
+        23.73,
+        26.72
+      ],
+      "camina": 23.73,
+      "noTeToca": 26.72,
+      "repite": 29.38,
+      "entrego": 30.68,
+      "entregoVoz": 30.78,
+      "entregoFin": 33.13,
+      "vuelan": 32.83,
+      "suelta": 34.03,
+      "amen": 36.83,
+      "acorde": 37.83,
+      "cuarto": 38.43,
+      "guardalo": 42.73
+    },
+    "voz": [
+      {
+        "archivo": "eps/miedo/01.mp3",
+        "en": 0.15
+      },
+      {
+        "archivo": "eps/miedo/02.mp3",
+        "en": 1.9
+      },
+      {
+        "archivo": "eps/miedo/03.mp3",
+        "en": 3.01
+      },
+      {
+        "archivo": "eps/miedo/04.mp3",
+        "en": 3.76
+      },
+      {
+        "archivo": "eps/miedo/05.mp3",
+        "en": 4.48
+      },
+      {
+        "archivo": "voz2/06-quedate.mp3",
+        "en": 5.38
+      },
+      {
+        "archivo": "eps/miedo/06.mp3",
+        "en": 8.17
+      },
+      {
+        "archivo": "voz2/08-nodijo.mp3",
+        "en": 16.49
+      },
+      {
+        "archivo": "eps/miedo/07.mp3",
+        "en": 17.49
+      },
+      {
+        "archivo": "eps/miedo/08.mp3",
+        "en": 21.75
+      },
+      {
+        "archivo": "eps/miedo/09.mp3",
+        "en": 24.03
+      },
+      {
+        "archivo": "eps/miedo/10.mp3",
+        "en": 27.02
+      },
+      {
+        "archivo": "voz2/13-repite.mp3",
+        "en": 29.48
+      },
+      {
+        "archivo": "eps/miedo/11.mp3",
+        "en": 30.78
+      },
+      {
+        "archivo": "voz2/15-amen.mp3",
+        "en": 37.03
+      },
+      {
+        "archivo": "voz2/16-cta.mp3",
+        "en": 38.83
+      }
+    ]
+  },
+  "ansiedad": {
+    "total": 49.1,
+    "eventos": {
+      "caida": 0,
+      "cargas": [
+        2.23,
+        2.93,
+        3.59,
+        4.55
+      ],
+      "quedate": 6.54,
+      "versiculo": 9.13,
+      "versoVoz": 9.33,
+      "versoFin": 17.45,
+      "noDijo": 18.85,
+      "sello": 19.85,
+      "tachado": 22.03,
+      "negro": 23.23,
+      "lago": 23.73,
+      "medio": [
+        23.73,
+        27.29,
+        29.19
+      ],
+      "camina": 27.29,
+      "noTeToca": 29.19,
+      "repite": 32.08,
+      "entrego": 33.38,
+      "entregoVoz": 33.48,
+      "entregoFin": 35.99,
+      "vuelan": 35.69,
+      "suelta": 36.89,
+      "amen": 39.69,
+      "acorde": 40.69,
+      "cuarto": 41.29,
+      "guardalo": 45.59
+    },
+    "voz": [
+      {
+        "archivo": "eps/ansiedad/01.mp3",
+        "en": 0.15
+      },
+      {
+        "archivo": "eps/ansiedad/02.mp3",
+        "en": 2.23
+      },
+      {
+        "archivo": "eps/ansiedad/03.mp3",
+        "en": 2.93
+      },
+      {
+        "archivo": "eps/ansiedad/04.mp3",
+        "en": 3.59
+      },
+      {
+        "archivo": "eps/ansiedad/05.mp3",
+        "en": 4.55
+      },
+      {
+        "archivo": "voz2/06-quedate.mp3",
+        "en": 6.54
+      },
+      {
+        "archivo": "eps/ansiedad/06.mp3",
+        "en": 9.33
+      },
+      {
+        "archivo": "voz2/08-nodijo.mp3",
+        "en": 18.95
+      },
+      {
+        "archivo": "eps/ansiedad/07.mp3",
+        "en": 19.95
+      },
+      {
+        "archivo": "eps/ansiedad/08.mp3",
+        "en": 24.63
+      },
+      {
+        "archivo": "eps/ansiedad/09.mp3",
+        "en": 27.59
+      },
+      {
+        "archivo": "eps/ansiedad/10.mp3",
+        "en": 29.49
+      },
+      {
+        "archivo": "voz2/13-repite.mp3",
+        "en": 32.18
+      },
+      {
+        "archivo": "eps/ansiedad/11.mp3",
+        "en": 33.48
+      },
+      {
+        "archivo": "voz2/15-amen.mp3",
+        "en": 39.89
+      },
+      {
+        "archivo": "voz2/16-cta.mp3",
+        "en": 41.69
+      }
+    ]
+  },
+  "soledad": {
+    "total": 46,
+    "eventos": {
+      "caida": 0,
+      "cargas": [
+        2.07,
+        2.82,
+        3.83,
+        4.63
+      ],
+      "quedate": 5.58,
+      "versiculo": 8.17,
+      "versoVoz": 8.37,
+      "versoFin": 14.95,
+      "noDijo": 16.35,
+      "sello": 17.35,
+      "tachado": 19.27,
+      "negro": 20.47,
+      "lago": 20.97,
+      "medio": [
+        20.97,
+        24.04,
+        26.17
+      ],
+      "camina": 24.04,
+      "noTeToca": 26.17,
+      "repite": 29.24,
+      "entrego": 30.54,
+      "entregoVoz": 30.64,
+      "entregoFin": 32.86,
+      "vuelan": 32.56,
+      "suelta": 33.76,
+      "amen": 36.56,
+      "acorde": 37.56,
+      "cuarto": 38.16,
+      "guardalo": 42.46
+    },
+    "voz": [
+      {
+        "archivo": "eps/soledad/01.mp3",
+        "en": 0.15
+      },
+      {
+        "archivo": "eps/soledad/02.mp3",
+        "en": 2.07
+      },
+      {
+        "archivo": "eps/soledad/03.mp3",
+        "en": 2.82
+      },
+      {
+        "archivo": "eps/soledad/04.mp3",
+        "en": 3.83
+      },
+      {
+        "archivo": "eps/soledad/05.mp3",
+        "en": 4.63
+      },
+      {
+        "archivo": "voz2/06-quedate.mp3",
+        "en": 5.58
+      },
+      {
+        "archivo": "eps/soledad/06.mp3",
+        "en": 8.37
+      },
+      {
+        "archivo": "voz2/08-nodijo.mp3",
+        "en": 16.45
+      },
+      {
+        "archivo": "eps/soledad/07.mp3",
+        "en": 17.45
+      },
+      {
+        "archivo": "eps/soledad/08.mp3",
+        "en": 21.87
+      },
+      {
+        "archivo": "eps/soledad/09.mp3",
+        "en": 24.34
+      },
+      {
+        "archivo": "eps/soledad/10.mp3",
+        "en": 26.47
+      },
+      {
+        "archivo": "voz2/13-repite.mp3",
+        "en": 29.34
+      },
+      {
+        "archivo": "eps/soledad/11.mp3",
+        "en": 30.64
+      },
+      {
+        "archivo": "voz2/15-amen.mp3",
+        "en": 36.76
+      },
+      {
+        "archivo": "voz2/16-cta.mp3",
+        "en": 38.56
+      }
+    ]
+  },
+  "culpa": {
+    "total": 45.5,
+    "eventos": {
+      "caida": 0,
+      "cargas": [
+        1.9,
+        2.67,
+        3.47,
+        4.22
+      ],
+      "quedate": 5.01,
+      "versiculo": 7.6,
+      "versoVoz": 7.8,
+      "versoFin": 14.15,
+      "noDijo": 15.55,
+      "sello": 16.55,
+      "tachado": 19.17,
+      "negro": 20.37,
+      "lago": 20.87,
+      "medio": [
+        20.87,
+        24.17,
+        26.33
+      ],
+      "camina": 24.17,
+      "noTeToca": 26.33,
+      "repite": 28.46,
+      "entrego": 29.76,
+      "entregoVoz": 29.86,
+      "entregoFin": 32.34,
+      "vuelan": 32.04,
+      "suelta": 33.24,
+      "amen": 36.04,
+      "acorde": 37.04,
+      "cuarto": 37.64,
+      "guardalo": 41.94
+    },
+    "voz": [
+      {
+        "archivo": "eps/culpa/01.mp3",
+        "en": 0.15
+      },
+      {
+        "archivo": "eps/culpa/02.mp3",
+        "en": 1.9
+      },
+      {
+        "archivo": "eps/culpa/03.mp3",
+        "en": 2.67
+      },
+      {
+        "archivo": "eps/culpa/04.mp3",
+        "en": 3.47
+      },
+      {
+        "archivo": "eps/culpa/05.mp3",
+        "en": 4.22
+      },
+      {
+        "archivo": "voz2/06-quedate.mp3",
+        "en": 5.01
+      },
+      {
+        "archivo": "eps/culpa/06.mp3",
+        "en": 7.8
+      },
+      {
+        "archivo": "voz2/08-nodijo.mp3",
+        "en": 15.65
+      },
+      {
+        "archivo": "eps/culpa/07.mp3",
+        "en": 16.65
+      },
+      {
+        "archivo": "eps/culpa/08.mp3",
+        "en": 21.77
+      },
+      {
+        "archivo": "eps/culpa/09.mp3",
+        "en": 24.47
+      },
+      {
+        "archivo": "eps/culpa/10.mp3",
+        "en": 26.63
+      },
+      {
+        "archivo": "voz2/13-repite.mp3",
+        "en": 28.56
+      },
+      {
+        "archivo": "eps/culpa/11.mp3",
+        "en": 29.86
+      },
+      {
+        "archivo": "voz2/15-amen.mp3",
+        "en": 36.24
+      },
+      {
+        "archivo": "voz2/16-cta.mp3",
+        "en": 38.04
+      }
+    ]
+  },
+  "dinero": {
+    "total": 44.8,
+    "eventos": {
+      "caida": 0,
+      "cargas": [
+        1.9,
+        2.59,
+        3.24,
+        4.04
+      ],
+      "quedate": 4.88,
+      "versiculo": 7.47,
+      "versoVoz": 7.67,
+      "versoFin": 13.18,
+      "noDijo": 14.58,
+      "sello": 15.58,
+      "tachado": 17.68,
+      "negro": 18.88,
+      "lago": 19.38,
+      "medio": [
+        19.38,
+        23.65,
+        25.88
+      ],
+      "camina": 23.65,
+      "noTeToca": 25.88,
+      "repite": 28.17,
+      "entrego": 29.47,
+      "entregoVoz": 29.57,
+      "entregoFin": 31.66,
+      "vuelan": 31.36,
+      "suelta": 32.56,
+      "amen": 35.36,
+      "acorde": 36.36,
+      "cuarto": 36.96,
+      "guardalo": 41.26
+    },
+    "voz": [
+      {
+        "archivo": "eps/dinero/01.mp3",
+        "en": 0.15
+      },
+      {
+        "archivo": "eps/dinero/02.mp3",
+        "en": 1.9
+      },
+      {
+        "archivo": "eps/dinero/03.mp3",
+        "en": 2.59
+      },
+      {
+        "archivo": "eps/dinero/04.mp3",
+        "en": 3.24
+      },
+      {
+        "archivo": "eps/dinero/05.mp3",
+        "en": 4.04
+      },
+      {
+        "archivo": "voz2/06-quedate.mp3",
+        "en": 4.88
+      },
+      {
+        "archivo": "eps/dinero/06.mp3",
+        "en": 7.67
+      },
+      {
+        "archivo": "voz2/08-nodijo.mp3",
+        "en": 14.68
+      },
+      {
+        "archivo": "eps/dinero/07.mp3",
+        "en": 15.68
+      },
+      {
+        "archivo": "eps/dinero/08.mp3",
+        "en": 20.28
+      },
+      {
+        "archivo": "eps/dinero/09.mp3",
+        "en": 23.95
+      },
+      {
+        "archivo": "eps/dinero/10.mp3",
+        "en": 26.18
+      },
+      {
+        "archivo": "voz2/13-repite.mp3",
+        "en": 28.27
+      },
+      {
+        "archivo": "eps/dinero/11.mp3",
+        "en": 29.57
+      },
+      {
+        "archivo": "voz2/15-amen.mp3",
+        "en": 35.56
+      },
+      {
+        "archivo": "voz2/16-cta.mp3",
+        "en": 37.36
+      }
+    ]
+  },
+  "tristeza": {
+    "total": 43.7,
+    "eventos": {
+      "caida": 0,
+      "cargas": [
+        1.9,
+        2.65,
+        3.42,
+        4.25
+      ],
+      "quedate": 5.25,
+      "versiculo": 7.84,
+      "versoVoz": 8.04,
+      "versoFin": 12.79,
+      "noDijo": 14.19,
+      "sello": 15.19,
+      "tachado": 17.81,
+      "negro": 19.01,
+      "lago": 19.51,
+      "medio": [
+        19.51,
+        23.28,
+        25.31
+      ],
+      "camina": 23.28,
+      "noTeToca": 25.31,
+      "repite": 27.7,
+      "entrego": 29,
+      "entregoVoz": 29.1,
+      "entregoFin": 30.59,
+      "vuelan": 30.29,
+      "suelta": 31.49,
+      "amen": 34.29,
+      "acorde": 35.29,
+      "cuarto": 35.89,
+      "guardalo": 40.19
+    },
+    "voz": [
+      {
+        "archivo": "eps/tristeza/01.mp3",
+        "en": 0.15
+      },
+      {
+        "archivo": "eps/tristeza/02.mp3",
+        "en": 1.9
+      },
+      {
+        "archivo": "eps/tristeza/03.mp3",
+        "en": 2.65
+      },
+      {
+        "archivo": "eps/tristeza/04.mp3",
+        "en": 3.42
+      },
+      {
+        "archivo": "eps/tristeza/05.mp3",
+        "en": 4.25
+      },
+      {
+        "archivo": "voz2/06-quedate.mp3",
+        "en": 5.25
+      },
+      {
+        "archivo": "eps/tristeza/06.mp3",
+        "en": 8.04
+      },
+      {
+        "archivo": "voz2/08-nodijo.mp3",
+        "en": 14.29
+      },
+      {
+        "archivo": "eps/tristeza/07.mp3",
+        "en": 15.29
+      },
+      {
+        "archivo": "eps/tristeza/08.mp3",
+        "en": 20.41
+      },
+      {
+        "archivo": "eps/tristeza/09.mp3",
+        "en": 23.58
+      },
+      {
+        "archivo": "eps/tristeza/10.mp3",
+        "en": 25.61
+      },
+      {
+        "archivo": "voz2/13-repite.mp3",
+        "en": 27.8
+      },
+      {
+        "archivo": "eps/tristeza/11.mp3",
+        "en": 29.1
+      },
+      {
+        "archivo": "voz2/15-amen.mp3",
+        "en": 34.49
+      },
+      {
+        "archivo": "voz2/16-cta.mp3",
+        "en": 36.29
+      }
+    ]
+  }
+}

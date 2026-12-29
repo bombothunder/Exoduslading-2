@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoCon
 import { Escenarios } from "../escenarios/Escenarios";
 import { caraHombre, Hombre } from "../Hombre";
 import { Jesus } from "../Jesus";
-import { E, k, suave, VOZ } from "../tiempo";
+import { E, EP, IdEpisodio, k, suave, usarEpisodio } from "../tiempo";
 import { Textos } from "./Textos";
 
 // Versión final de "Cansado de cargarlo todo", pensada para retención:
@@ -50,7 +50,18 @@ const camara = (t: number) => {
   };
 };
 
-export const CansadoFinal: React.FC<{ musica: boolean; voz: boolean; efectos: boolean }> = ({ musica, voz, efectos }) => {
+type Props = { musica: boolean; voz: boolean; efectos: boolean };
+
+// Un episodio de la serie @entregaloajesus. Mismo guion para todos; cambian los datos (episodios.json).
+export const Episodio: React.FC<Props & { id: IdEpisodio }> = ({ id, ...resto }) => {
+  usarEpisodio(id); // antes de dibujar a los hijos: todos leen E / EP / CARGAS de este episodio
+  return <Escena {...resto} />;
+};
+
+// Corte final original de "Cansado de cargarlo todo" (episodio 1)
+export const CansadoFinal: React.FC<Props> = (props) => <Episodio id="cansancio" {...props} />;
+
+const Escena: React.FC<Props> = ({ musica, voz, efectos }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -85,13 +96,13 @@ export const CansadoFinal: React.FC<{ musica: boolean; voz: boolean; efectos: bo
       <AbsoluteFill style={{ background: "#000", opacity: negro }} />
 
       {voz &&
-        VOZ.map((v) => (
-          <Sequence key={v.archivo} from={Math.round(v.en * fps)} layout="none">
-            <Audio src={staticFile(`voz2/${v.archivo}`)} />
+        EP.voz.map((v) => (
+          <Sequence key={`${v.archivo}@${v.en}`} from={Math.round(v.en * fps)} layout="none">
+            <Audio src={staticFile(v.archivo)} />
           </Sequence>
         ))}
-      {musica && <Audio src={staticFile("musica-final.wav")} volume={0.42} />}
-      {efectos && <Audio src={staticFile("efectos-final.wav")} volume={0.85} />}
+      {musica && <Audio src={staticFile(`eps/${EP.id}/musica.wav`)} volume={0.42} />}
+      {efectos && <Audio src={staticFile(`eps/${EP.id}/efectos.wav`)} volume={0.85} />}
     </AbsoluteFill>
   );
 };

@@ -1,9 +1,9 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORES, FUENTE, TEXTO } from "../estilo";
-import { E, k, TOTAL } from "../tiempo";
+import { E, EP, k } from "../tiempo";
 
-// Textos del video final. Entran rápido (pop de ~7 cuadros), con palabras clave en recuadro dorado.
+// Textos de cada episodio (salen de episodios/episodios.json vía EP.datos). Entran rápido (pop de ~7 cuadros), con palabras clave en recuadro dorado.
 // Todos los tiempos vienen de linea.json (segundos absolutos).
 
 const OSCURO = "#1a1433";
@@ -117,7 +117,7 @@ const Karaoke: React.FC<{
         const en = desde + (acumulado / largo) * (hasta - desde);
         acumulado += p.length + 1;
         const dicha = t >= en;
-        const limpia = p.replace(/[“”.,:]/g, "");
+        const limpia = p.replace(/[“”.,:;]/g, "");
         const encendida = k(t, [
           [en, 0],
           [en + 0.12, 1],
@@ -133,8 +133,28 @@ const Karaoke: React.FC<{
   );
 };
 
+// Una frase con una parte opcional en recuadro (dorado o rojo)
+const Frase: React.FC<{ antes: string; caja?: string; cajaRoja?: string; despues: string }> = ({ antes, caja, cajaRoja, despues }) => {
+  const recuadro = caja ? <Caja>{caja}</Caja> : cajaRoja ? <Caja color={ROJO} texto="#fff">{cajaRoja}</Caja> : null;
+  // El recuadro y la puntuación que lo sigue no se separan de línea
+  const m = despues.match(/^([^\s]*)(.*)$/s);
+  const pegado = m ? m[1] : "";
+  const resto = m ? m[2] : despues;
+  return (
+    <>
+      {antes}
+      <span style={{ whiteSpace: "nowrap" }}>
+        {recuadro}
+        {pegado}
+      </span>
+      {resto}
+    </>
+  );
+};
+
 export const Textos: React.FC = () => {
   const t = useT();
+  const d = EP.datos;
   const tachado = k(t, [
     [E.tachado, 0],
     [E.tachado + 0.25, 1],
@@ -146,13 +166,19 @@ export const Textos: React.FC = () => {
     [E.cuarto, 1.08],
   ]);
   const rebote = Math.abs(Math.sin((t - E.cuarto) * 5)) * 14;
+  const palabrasVerso = d.versiculo.texto.split(" ");
+  const tamanoVerso = palabrasVerso.length > 18 ? 68 : palabrasVerso.length > 14 ? 74 : 80;
+  const palabrasOracion = d.oracion.texto.split(" ");
+  const largoGancho = (d.gancho.antes + d.gancho.caja + d.gancho.despues).length;
+  const medio = d.medio as { etiqueta?: string; antes: string; caja?: string; cajaRoja?: string; despues: string }[];
+  const inicios = E.medio as number[];
 
   return (
     <>
       {/* 1. Gancho: ya está completo en el primer cuadro */}
       <Bloque desde={0} hasta={E.quedate}>
-        <Pop desde={0} golpe style={{ ...TEXTO, fontSize: 116 }}>
-          ¿Cansado de <Caja>cargarlo todo</Caja> solo?
+        <Pop desde={0} golpe style={{ ...TEXTO, fontSize: largoGancho > 32 ? 100 : 116 }}>
+          <Frase antes={d.gancho.antes} caja={d.gancho.caja} despues={d.gancho.despues} />
         </Pop>
       </Bloque>
 
@@ -169,14 +195,14 @@ export const Textos: React.FC = () => {
       {/* 3. Versículo en karaoke */}
       <Bloque desde={E.versiculo} hasta={E.noDijo} gap={30}>
         <Karaoke
-          palabras={"“Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar.”".split(" ")}
+          palabras={palabrasVerso}
           desde={E.versoVoz}
           hasta={E.versoFin}
-          claves={new Set(["trabajados", "cargados", "descansar"])}
-          tamano={80}
+          claves={new Set(d.versiculo.claves)}
+          tamano={tamanoVerso}
         />
         <Pop desde={E.versoFin} style={{ ...TEXTO, fontSize: 48, fontWeight: 700, color: COLORES.suave, letterSpacing: "0.08em" }}>
-          Mateo 11:28
+          {d.versiculo.cita}
         </Pop>
       </Bloque>
 
@@ -189,15 +215,19 @@ export const Textos: React.FC = () => {
           <div
             style={{
               ...TEXTO,
-              fontSize: 84,
+              fontSize: Math.max(...d.mentira.split("\n").map((l) => l.length)) > 17 ? 70 : 84,
               padding: "18px 34px",
               border: `8px solid ${COLORES.crema}`,
               borderRadius: 22,
               opacity: 1 - 0.45 * tachado,
             }}
           >
-            “Arréglalo primero
-            <br />y luego ven.”
+            {d.mentira.split("\n").map((linea, i) => (
+              <React.Fragment key={i}>
+                {i > 0 && <br />}
+                {linea}
+              </React.Fragment>
+            ))}
           </div>
           {/* tachado en X */}
           {[-1, 1].map((s) => (
@@ -221,27 +251,23 @@ export const Textos: React.FC = () => {
         </Pop>
       </Bloque>
 
-      {/* 5. Ven así como estás */}
-      <Bloque desde={E.lago} hasta={E.camina} gap={16}>
-        <Pop desde={E.lago + 0.3} style={{ ...TEXTO, fontSize: 64, color: COLORES.suave }}>
-          Dijo:
-        </Pop>
-        <Pop desde={E.lago + 0.7} style={{ ...TEXTO, fontSize: 116 }}>
-          “Ven <span style={{ whiteSpace: "nowrap" }}><Caja>así como estás</Caja>.”</span>
-        </Pop>
-      </Bloque>
-
-      {/* 6–7. Su descanso */}
-      <Bloque desde={E.camina} hasta={E.noTeToca}>
-        <Pop desde={E.camina + 0.1} style={{ ...TEXTO, fontSize: 100 }}>
-          Su descanso <Caja color={ROJO} texto="#fff">no</Caja> es dejar de trabajar.
-        </Pop>
-      </Bloque>
-      <Bloque desde={E.noTeToca} hasta={E.repite}>
-        <Pop desde={E.noTeToca + 0.1} style={{ ...TEXTO, fontSize: 100 }}>
-          Es dejar de cargar <span style={{ whiteSpace: "nowrap" }}><Caja>lo que no te toca</Caja>.</span>
-        </Pop>
-      </Bloque>
+      {/* 5. El centro: lo que dice Jesús (o la enseñanza), una frase por vez */}
+      {medio.map((f, i) => {
+        const desde = inicios[i];
+        const hasta = i + 1 < medio.length ? inicios[i + 1] : E.repite;
+        return (
+          <Bloque key={i} desde={desde} hasta={hasta} gap={16}>
+            {f.etiqueta && (
+              <Pop desde={desde + 0.3} style={{ ...TEXTO, fontSize: 64, color: COLORES.suave }}>
+                {f.etiqueta}
+              </Pop>
+            )}
+            <Pop desde={desde + (f.etiqueta ? 0.7 : 0.1)} style={{ ...TEXTO, fontSize: f.etiqueta ? 116 : 100 }}>
+              <Frase antes={f.antes} caja={f.caja} cajaRoja={f.cajaRoja} despues={f.despues} />
+            </Pop>
+          </Bloque>
+        );
+      })}
 
       {/* 8. Repite conmigo */}
       <Bloque desde={E.repite} hasta={E.entrego}>
@@ -253,11 +279,11 @@ export const Textos: React.FC = () => {
       {/* 9. La oración, palabra por palabra */}
       <Bloque desde={E.entrego} hasta={E.amen}>
         <Karaoke
-          palabras={["Señor,", "hoy", "te", "entrego", "mi", "carga."]}
+          palabras={palabrasOracion}
           desde={E.entregoVoz}
           hasta={E.entregoFin}
-          claves={new Set(["carga"])}
-          tamano={112}
+          claves={new Set([d.oracion.clave])}
+          tamano={palabrasOracion.length > 6 ? 96 : 112}
         />
       </Bloque>
 
@@ -279,19 +305,22 @@ export const Textos: React.FC = () => {
         </div>
       </Bloque>
 
-      {/* 11. Llamado final: comentar, enviar, guardar */}
-      <Bloque desde={E.cuarto} hasta={TOTAL + 1} gap={24}>
+      {/* 11. Llamado final: comentar, enviar, guardar, seguir */}
+      <Bloque desde={E.cuarto} hasta={EP.total + 1} gap={22}>
         <Pop desde={E.cuarto + 0.4} style={{ ...TEXTO, fontSize: 88 }}>
           ¿Se la entregaste?
         </Pop>
         <Pop desde={E.cuarto + 1.4} style={{ ...TEXTO, fontSize: 104, translate: `0 ${-rebote}px` }}>
           Escribe <Caja>AMÉN</Caja> <span style={{ fontFamily: "'Noto Color Emoji', " + FUENTE }}>👇</span>
         </Pop>
-        <Pop desde={E.cuarto + 3.2} style={{ ...TEXTO, fontSize: 66, color: COLORES.suave }}>
-          y envíaselo a alguien cansado
+        <Pop desde={E.cuarto + 3.2} style={{ ...TEXTO, fontSize: 62, color: COLORES.suave }}>
+          {d.envia}
         </Pop>
-        <Pop desde={E.guardalo} style={{ ...TEXTO, fontSize: 42, fontWeight: 700, color: COLORES.dorado, marginTop: 12 }}>
+        <Pop desde={E.guardalo} style={{ ...TEXTO, fontSize: 42, fontWeight: 700, color: COLORES.dorado, marginTop: 8 }}>
           Guárdalo para el día que pese más
+        </Pop>
+        <Pop desde={E.guardalo + 0.8} style={{ ...TEXTO, fontSize: 40, fontWeight: 800, color: COLORES.crema, opacity: 0.85 }}>
+          Entrégalo a Jesús 🙏 @entregaloajesus
         </Pop>
       </Bloque>
     </>

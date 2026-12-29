@@ -1,0 +1,199 @@
+{
+  "_nota": "Datos de cada episodio de la serie @entregaloajesus. El video (src/cansado/episodios/Episodio.tsx), el calculador de tiempos (scripts/linea-episodios.mjs) y el generador de música (scripts/make-audio-final.mjs) leen este archivo. Las tomas de voz van en public/eps/<id>/ con los nombres de 'voz'; las compartidas, en public/voz2/.",
+  "episodios": [
+    {
+      "id": "cansancio",
+      "titulo": "Cansado de cargarlo todo",
+      "gancho": { "antes": "¿Cansado de ", "caja": "cargarlo todo", "despues": " solo?" },
+      "cargas": ["DEUDAS", "CULPA", "MIEDO", "TRABAJO"],
+      "versiculo": {
+        "texto": "“Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar.”",
+        "cita": "Mateo 11:28",
+        "claves": ["trabajados", "cargados", "descansar"]
+      },
+      "mentira": "“Arréglalo primero\ny luego ven.”",
+      "medio": [
+        { "etiqueta": "Dijo:", "antes": "“Ven ", "caja": "así como estás", "despues": ".”" },
+        { "antes": "Su descanso ", "cajaRoja": "no", "despues": " es dejar de trabajar." },
+        { "antes": "Es dejar de cargar ", "caja": "lo que no te toca", "despues": "." }
+      ],
+      "oracion": { "texto": "Señor, hoy te entrego mi carga.", "clave": "carga" },
+      "envia": "y envíaselo a alguien cansado",
+      "lineaFija": true
+    },
+    {
+      "id": "miedo",
+      "titulo": "¿Tienes miedo de lo que viene?",
+      "gancho": { "antes": "¿Tienes ", "caja": "miedo", "despues": " de lo que viene?" },
+      "cargas": ["FUTURO", "SALUD", "DINERO", "SOLEDAD"],
+      "versiculo": {
+        "texto": "“No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré.”",
+        "cita": "Isaías 41:10",
+        "claves": ["temas", "contigo", "ayudaré"]
+      },
+      "mentira": "“Tienes que ser\nfuerte tú solo.”",
+      "medio": [
+        { "etiqueta": "Jesús te dice:", "antes": "“Hijo, ", "caja": "mírame", "despues": ".”" },
+        { "antes": "“No sabes lo que viene. ", "caja": "Yo sí", "despues": ".”" },
+        { "antes": "“Y ", "caja": "ya estoy ahí", "despues": ".”" }
+      ],
+      "oracion": { "texto": "Señor, hoy pongo mi futuro en tus manos.", "clave": "manos" },
+      "envia": "y envíaselo a alguien con miedo"
+    },
+    {
+      "id": "ansiedad",
+      "titulo": "¿Tu mente no se apaga?",
+      "gancho": { "antes": "¿Tu mente ", "caja": "no se apaga", "despues": " ni de noche?" },
+      "cargas": ["PENDIENTES", "CUENTAS", "OPINIONES", "MAÑANA"],
+      "versiculo": {
+        "texto": "“Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias.”",
+        "cita": "Filipenses 4:6",
+        "claves": ["afanosos", "oración", "gracias"]
+      },
+      "mentira": "“Preocúpate primero,\nora después.”",
+      "medio": [
+        { "etiqueta": "Jesús te dice:", "antes": "“Hijo, ", "caja": "dámelo", "despues": ".”" },
+        { "antes": "“Yo ", "caja": "no duermo", "despues": ".”" },
+        { "antes": "“Tú sí puedes ", "caja": "descansar", "despues": ".”" }
+      ],
+      "oracion": { "texto": "Señor, te entrego lo que no puedo controlar.", "clave": "controlar" },
+      "envia": "y envíaselo a alguien que no para de pensar"
+    },
+    {
+      "id": "soledad",
+      "titulo": "¿Te sientes solo?",
+      "gancho": { "antes": "¿Te sientes ", "caja": "solo", "despues": " aunque estés rodeado?" },
+      "cargas": ["SILENCIO", "RECHAZO", "DISTANCIA", "NOCHES"],
+      "versiculo": {
+        "texto": "“Y Jehová va delante de ti; él estará contigo, no te dejará, ni te desamparará; no temas ni te intimides.”",
+        "cita": "Deuteronomio 31:8",
+        "claves": ["delante", "contigo", "desamparará"]
+      },
+      "mentira": "“Si nadie te busca,\nno vales nada.”",
+      "medio": [
+        { "etiqueta": "Jesús te dice:", "antes": "“Hijo, ", "caja": "yo te veo", "despues": ".”" },
+        { "antes": "“Nunca ", "caja": "te dejé solo", "despues": ".”" },
+        { "antes": "“Estoy aquí ", "caja": "ahora mismo", "despues": ".”" }
+      ],
+      "oracion": { "texto": "Señor, gracias porque nunca estoy solo.", "clave": "solo" },
+      "envia": "y envíaselo a alguien que se siente solo"
+    },
+    {
+      "id": "culpa",
+      "titulo": "¿Sigues cargando lo que hiciste?",
+      "gancho": { "antes": "¿Sigues cargando ", "caja": "lo que hiciste", "despues": "?" },
+      "cargas": ["ERRORES", "VERGÜENZA", "PASADO", "CULPA"],
+      "versiculo": {
+        "texto": "“Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados, y limpiarnos de toda maldad.”",
+        "cita": "1 Juan 1:9",
+        "claves": ["confesamos", "perdonar", "limpiarnos"]
+      },
+      "mentira": "“Primero tienes\nque merecerlo.”",
+      "medio": [
+        { "etiqueta": "Jesús te dice:", "antes": "“Hijo, ", "caja": "ya pagué", "despues": " por eso.”" },
+        { "antes": "“No te lo voy a ", "caja": "recordar", "despues": ".”" },
+        { "antes": "“", "caja": "Suéltalo", "despues": ".”" }
+      ],
+      "oracion": { "texto": "Señor, hoy recibo tu perdón.", "clave": "perdón" },
+      "envia": "y envíaselo a alguien que no se perdona"
+    },
+    {
+      "id": "dinero",
+      "titulo": "¿Las cuentas no te dejan dormir?",
+      "gancho": { "antes": "¿Las ", "caja": "cuentas", "despues": " no te dejan dormir?" },
+      "cargas": ["DEUDAS", "RENTA", "FACTURAS", "TRABAJO"],
+      "versiculo": {
+        "texto": "“Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.”",
+        "cita": "Mateo 6:33",
+        "claves": ["primeramente", "reino", "añadidas"]
+      },
+      "mentira": "“Todo depende\nde ti.”",
+      "medio": [
+        { "etiqueta": "Jesús te dice:", "antes": "“Hijo, yo sé ", "caja": "lo que necesitas", "despues": ".”" },
+        { "antes": "“Antes de que ", "caja": "me lo pidas", "despues": ".”" },
+        { "antes": "“", "caja": "Confía", "despues": " en mí.”" }
+      ],
+      "oracion": { "texto": "Señor, tú eres mi proveedor.", "clave": "proveedor" },
+      "envia": "y envíaselo a alguien con deudas"
+    },
+    {
+      "id": "tristeza",
+      "titulo": "¿Tienes el corazón roto?",
+      "gancho": { "antes": "¿Tienes el corazón ", "caja": "roto", "despues": "?" },
+      "cargas": ["PÉRDIDA", "LÁGRIMAS", "DOLOR", "RECUERDOS"],
+      "versiculo": {
+        "texto": "“Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu.”",
+        "cita": "Salmos 34:18",
+        "claves": ["Cercano", "quebrantados", "salva"]
+      },
+      "mentira": "“Tienes que estar\nbien siempre.”",
+      "medio": [
+        { "etiqueta": "Jesús te dice:", "antes": "“Hijo, puedes ", "caja": "llorar conmigo", "despues": ".”" },
+        { "antes": "“Yo ", "caja": "también lloré", "despues": ".”" },
+        { "antes": "“No te voy a ", "caja": "soltar", "despues": ".”" }
+      ],
+      "oracion": { "texto": "Señor, sana mi corazón.", "clave": "corazón" },
+      "envia": "y envíaselo a alguien que está sufriendo"
+    }
+  ],
+  "voces": {
+    "_nota": "Lo que dice la voz en cada toma. Las de 'compartidas' ya existen en public/voz2/ y sirven para todos los episodios. 'jesus' = frases dichas por Jesús (sin acelerar, con eco suave).",
+    "compartidas": {
+      "quedate": "06-quedate.mp3",
+      "nodijo": "08-nodijo.mp3",
+      "repite": "13-repite.mp3",
+      "amen": "15-amen.mp3",
+      "cta": "16-cta.mp3"
+    },
+    "porEpisodio": {
+      "miedo": {
+        "gancho": "¿Tienes miedo de lo que viene?",
+        "cargas": ["Futuro.", "Salud.", "Dinero.", "Soledad."],
+        "versiculo": "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré.",
+        "mentira": "«Tienes que ser fuerte tú solo».",
+        "jesus": ["Hijo… mírame.", "No sabes lo que viene. Yo sí.", "Y ya estoy ahí."],
+        "oracion": "Señor… hoy pongo mi futuro en tus manos."
+      },
+      "ansiedad": {
+        "gancho": "¿Tu mente no se apaga ni de noche?",
+        "cargas": ["Pendientes.", "Cuentas.", "Opiniones.", "Mañana."],
+        "versiculo": "Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias.",
+        "mentira": "«Preocúpate primero, ora después».",
+        "jesus": ["Hijo… dámelo.", "Yo no duermo.", "Tú sí puedes descansar."],
+        "oracion": "Señor… te entrego lo que no puedo controlar."
+      },
+      "soledad": {
+        "gancho": "¿Te sientes solo aunque estés rodeado?",
+        "cargas": ["Silencio.", "Rechazo.", "Distancia.", "Noches."],
+        "versiculo": "Y Jehová va delante de ti; él estará contigo, no te dejará, ni te desamparará; no temas ni te intimides.",
+        "mentira": "«Si nadie te busca, no vales nada».",
+        "jesus": ["Hijo… yo te veo.", "Nunca te dejé solo.", "Estoy aquí, ahora mismo."],
+        "oracion": "Señor… gracias porque nunca estoy solo."
+      },
+      "culpa": {
+        "gancho": "¿Sigues cargando lo que hiciste?",
+        "cargas": ["Errores.", "Vergüenza.", "Pasado.", "Culpa."],
+        "versiculo": "Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados, y limpiarnos de toda maldad.",
+        "mentira": "«Primero tienes que merecerlo».",
+        "jesus": ["Hijo… ya pagué por eso.", "No te lo voy a recordar.", "Suéltalo."],
+        "oracion": "Señor… hoy recibo tu perdón."
+      },
+      "dinero": {
+        "gancho": "¿Las cuentas no te dejan dormir?",
+        "cargas": ["Deudas.", "Renta.", "Facturas.", "Trabajo."],
+        "versiculo": "Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.",
+        "mentira": "«Todo depende de ti».",
+        "jesus": ["Hijo… yo sé lo que necesitas.", "Antes de que me lo pidas.", "Confía en mí."],
+        "oracion": "Señor… tú eres mi proveedor."
+      },
+      "tristeza": {
+        "gancho": "¿Tienes el corazón roto?",
+        "cargas": ["Pérdida.", "Lágrimas.", "Dolor.", "Recuerdos."],
+        "versiculo": "Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu.",
+        "mentira": "«Tienes que estar bien siempre».",
+        "jesus": ["Hijo… puedes llorar conmigo.", "Yo también lloré.", "No te voy a soltar."],
+        "oracion": "Señor… sana mi corazón."
+      }
+    }
+  }
+}

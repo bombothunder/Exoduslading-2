@@ -1,11 +1,38 @@
 import { interpolate } from "remotion";
-import linea from "./final/linea.json";
+import datos from "./episodios/episodios.json";
+import lineas from "./episodios/lineas.json";
 
-// Todos los tiempos del video final están en final/linea.json (en segundos).
-// El video y el generador de música y efectos (scripts/make-audio-final.mjs) leen el mismo archivo.
-export const E = linea.eventos;
-export const TOTAL = linea.total;
-export const VOZ = linea.voz;
+// Tiempos (en segundos) del episodio que se está renderizando. Salen de episodios/lineas.json,
+// que calcula scripts/linea-episodios.mjs a partir de las tomas de voz.
+// Cada composición llama a usarEpisodio(id) al empezar a dibujar cada cuadro, antes que sus hijos;
+// así todos los componentes leen los datos de su episodio sin pasarlos por props.
+export type IdEpisodio = keyof typeof lineas;
+export type Eventos = (typeof lineas)["miedo"]["eventos"];
+export type DatosEpisodio = (typeof datos.episodios)[number] & {
+  medio: { etiqueta?: string; antes: string; caja?: string; cajaRoja?: string; despues: string }[];
+};
+
+export const E: Eventos = { ...lineas.cansancio.eventos };
+export const EP = {
+  id: "cansancio" as IdEpisodio,
+  total: lineas.cansancio.total,
+  voz: lineas.cansancio.voz,
+  datos: datos.episodios[0] as DatosEpisodio,
+};
+export const CARGAS: string[] = [...datos.episodios[0].cargas];
+
+export const duracionEpisodio = (id: IdEpisodio) => lineas[id].total;
+
+export const usarEpisodio = (id: IdEpisodio) => {
+  if (EP.id === id && EP.datos.id === id) return;
+  const l = lineas[id];
+  Object.assign(E, l.eventos);
+  EP.id = id;
+  EP.total = l.total;
+  EP.voz = l.voz;
+  EP.datos = datos.episodios.find((e) => e.id === id) as DatosEpisodio;
+  CARGAS.splice(0, CARGAS.length, ...EP.datos.cargas);
+};
 
 // Interpola por segundos absolutos, con extremos fijos
 export const k = (t: number, puntos: [number, number][]) =>
