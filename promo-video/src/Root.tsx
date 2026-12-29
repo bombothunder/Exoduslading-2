@@ -68,17 +68,19 @@ export const RemotionRoot: React.FC = () => (
     />
     <Composition id="PerfilFoto" component={PerfilFoto} defaultProps={{ escala: 2.1, cx: 800, cy: 1215 }} durationInFrames={Math.round(TOTAL * 30)} fps={30} width={1080} height={1080} />
     {/* Serie @entregaloajesus: un episodio por día (datos en src/cansado/episodios/episodios.json) */}
-    {episodiosJson.episodios.map((ep, n) => (
-      <Composition
-        key={ep.id}
-        id={`Ep${n + 1}-${ep.id}`}
-        component={Episodio}
-        defaultProps={{ id: ep.id as IdEpisodio, musica: true, voz: true, efectos: true }}
-        durationInFrames={Math.round(duracionEpisodio(ep.id as IdEpisodio) * 30)}
-        fps={30}
-        width={1080}
-        height={1920}
-      />
-    ))}
+    {episodiosJson.episodios.flatMap((ep, n) =>
+      [ep.id, `${ep.id}-30`].map((id) => (
+        <Composition
+          key={id}
+          id={`Ep${n + 1}-${id.replace(/-30$/, "-30s")}`}
+          component={Episodio}
+          defaultProps={{ id: id as IdEpisodio, musica: true, voz: true, efectos: true }}
+          durationInFrames={Math.round(duracionEpisodio(id as IdEpisodio) * 30)}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+      )),
+    )}
   </>
 );

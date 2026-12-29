@@ -183,21 +183,23 @@ pad(musica, E.acorde, 4, [53, 57, 60, 65], 0.04, 0.03);
 ruido(efectos, 0, 0.32, { desde: 300, hasta: 2500, forma: (x) => x * x, g: 0.35 }); // la mochila cae
 golpeGrave(efectos, 0.32, 0.9); // golpe de la mochila
 E.cargas.forEach((t, i) => pop(efectos, t, 0.45, [-0.4, 0.4, -0.2, 0.2][i])); // una etiqueta por carga
-pop(efectos, E.quedate + 0.5, 0.25);
+if (!E.corto) pop(efectos, E.quedate + 0.5, 0.25);
 campana(efectos, E.versoFin, 88, 0.12); // aparece la cita del versículo
 golpeGrave(efectos, E.noDijo, 1, 90, 34, 1.1); // "Jesús NO dijo"
-golpeGrave(efectos, E.sello, 0.7, 120, 60, 0.4); // sello
-ruido(efectos, E.sello, 0.05, { desde: 1500, hasta: 3000, forma: (x) => 1 - x, g: 0.5 });
-ruido(efectos, E.tachado, 0.28, { desde: 1800, hasta: 6000, forma: (x) => (0.6 + 0.4 * Math.sin(x * 60)) * (1 - x * 0.5), g: 0.5 }); // tachado
+if (!E.corto) {
+  golpeGrave(efectos, E.sello, 0.7, 120, 60, 0.4); // sello
+  ruido(efectos, E.sello, 0.05, { desde: 1500, hasta: 3000, forma: (x) => 1 - x, g: 0.5 });
+}
+if (!E.corto) ruido(efectos, E.tachado, 0.28, { desde: 1800, hasta: 6000, forma: (x) => (0.6 + 0.4 * Math.sin(x * 60)) * (1 - x * 0.5), g: 0.5 }); // tachado
 brillo(efectos, E.lago, 0.14); // destello de la estrella
 ruido(efectos, E.camina - 0.1, 0.7, { desde: 400, hasta: 1600, forma: (x) => Math.sin(Math.PI * x), g: 0.3 }); // whoosh
-golpeGrave(efectos, E.repite, 0.35, 70, 45, 0.6);
+if (!E.corto) golpeGrave(efectos, E.repite, 0.35, 70, 45, 0.6);
 // subida mientras vuelan las cargas, y la suelta
 ruido(efectos, E.vuelan - 0.3, E.suelta + 0.3 - E.vuelan, { desde: 300, hasta: 5000, forma: (x) => x * x, g: 0.4 });
 [0, 1, 2, 3].forEach((i) => campana(efectos, E.vuelan + i * 0.3, 84 + i * 3, 0.1, i % 2 ? 0.4 : -0.4));
 golpeGrave(efectos, E.suelta + 0.3, 0.45, 60, 40, 0.9);
 brillo(efectos, E.suelta + 2.3, 0.16); // la mochila llega a la estrella
-pop(efectos, E.cuarto + 1.4, 0.3); // "escribe AMÉN"
+pop(efectos, E.ctaEscribe, 0.3); // "escribe AMÉN"
 
 // ---------- exportar ----------
 function guardar(p, nombre, techo) {

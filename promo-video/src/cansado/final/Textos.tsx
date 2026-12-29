@@ -176,21 +176,21 @@ export const Textos: React.FC = () => {
   return (
     <>
       {/* 1. Gancho: ya está completo en el primer cuadro */}
-      <Bloque desde={0} hasta={E.quedate}>
+      <Bloque desde={0} hasta={E.corto ? E.versiculo : E.quedate}>
         <Pop desde={0} golpe style={{ ...TEXTO, fontSize: largoGancho > 32 ? 100 : 116 }}>
           <Frase antes={d.gancho.antes} caja={d.gancho.caja} despues={d.gancho.despues} />
         </Pop>
       </Bloque>
 
-      {/* 2. Promesa abierta que se cierra al final */}
-      <Bloque desde={E.quedate} hasta={E.versiculo} gap={18}>
+      {/* 2. Promesa abierta que se cierra al final (solo en la versión larga) */}
+      {!E.corto && <Bloque desde={E.quedate} hasta={E.versiculo} gap={18}>
         <Pop desde={E.quedate} style={{ ...TEXTO, fontSize: 46, color: COLORES.dorado, letterSpacing: "0.2em" }}>
           QUÉDATE
         </Pop>
         <Pop desde={E.quedate + 0.5} style={{ ...TEXTO, fontSize: 104 }}>
           Al final, la soltamos <span style={{ whiteSpace: "nowrap" }}><Caja>juntos</Caja>.</span>
         </Pop>
-      </Bloque>
+      </Bloque>}
 
       {/* 3. Versículo en karaoke */}
       <Bloque desde={E.versiculo} hasta={E.noDijo} gap={30}>
@@ -206,8 +206,8 @@ export const Textos: React.FC = () => {
         </Pop>
       </Bloque>
 
-      {/* 4. "Jesús NO dijo" + sello tachado */}
-      <Bloque desde={E.noDijo} hasta={E.negro} gap={34}>
+      {/* 4. "Jesús NO dijo" + sello tachado (solo en la versión larga) */}
+      {!E.corto && <Bloque desde={E.noDijo} hasta={E.negro} gap={34}>
         <Pop desde={E.noDijo} golpe style={{ ...TEXTO, fontSize: 104 }}>
           Jesús <Caja color={ROJO} texto="#fff">NO</Caja> dijo:
         </Pop>
@@ -249,7 +249,7 @@ export const Textos: React.FC = () => {
             />
           ))}
         </Pop>
-      </Bloque>
+      </Bloque>}
 
       {/* 5. El centro: lo que dice Jesús (o la enseñanza), una frase por vez */}
       {medio.map((f, i) => {
@@ -269,12 +269,14 @@ export const Textos: React.FC = () => {
         );
       })}
 
-      {/* 8. Repite conmigo */}
-      <Bloque desde={E.repite} hasta={E.entrego}>
-        <Pop desde={E.repite} golpe style={{ ...TEXTO, fontSize: 120, color: COLORES.dorado }}>
-          Repite conmigo:
-        </Pop>
-      </Bloque>
+      {/* 8. Repite conmigo (solo en la versión larga) */}
+      {!E.corto && (
+        <Bloque desde={E.repite} hasta={E.entrego}>
+          <Pop desde={E.repite} golpe style={{ ...TEXTO, fontSize: 120, color: COLORES.dorado }}>
+            Repite conmigo:
+          </Pop>
+        </Bloque>
+      )}
 
       {/* 9. La oración, palabra por palabra */}
       <Bloque desde={E.entrego} hasta={E.amen}>
@@ -307,19 +309,19 @@ export const Textos: React.FC = () => {
 
       {/* 11. Llamado final: comentar, enviar, guardar, seguir */}
       <Bloque desde={E.cuarto} hasta={EP.total + 1} gap={22}>
-        <Pop desde={E.cuarto + 0.4} style={{ ...TEXTO, fontSize: 88 }}>
+        <Pop desde={E.ctaPregunta} style={{ ...TEXTO, fontSize: 88 }}>
           ¿Se la entregaste?
         </Pop>
-        <Pop desde={E.cuarto + 1.4} style={{ ...TEXTO, fontSize: 104, translate: `0 ${-rebote}px` }}>
+        <Pop desde={E.ctaEscribe} style={{ ...TEXTO, fontSize: 104, translate: `0 ${-rebote}px` }}>
           Escribe <Caja>AMÉN</Caja> <span style={{ fontFamily: "'Noto Color Emoji', " + FUENTE }}>👇</span>
         </Pop>
-        <Pop desde={E.cuarto + 3.2} style={{ ...TEXTO, fontSize: 62, color: COLORES.suave }}>
+        <Pop desde={E.ctaEnvia} style={{ ...TEXTO, fontSize: 62, color: COLORES.suave }}>
           {d.envia}
         </Pop>
         <Pop desde={E.guardalo} style={{ ...TEXTO, fontSize: 42, fontWeight: 700, color: COLORES.dorado, marginTop: 8 }}>
           Guárdalo para el día que pese más
         </Pop>
-        <Pop desde={E.guardalo + 0.8} style={{ ...TEXTO, fontSize: 40, fontWeight: 800, color: COLORES.crema, opacity: 0.85 }}>
+        <Pop desde={E.ctaCuenta} style={{ ...TEXTO, fontSize: 40, fontWeight: 800, color: COLORES.crema, opacity: 0.85 }}>
           Entrégalo a Jesús 🙏 @entregaloajesus
         </Pop>
       </Bloque>

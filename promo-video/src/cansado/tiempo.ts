@@ -24,13 +24,14 @@ export const CARGAS: string[] = [...datos.episodios[0].cargas];
 export const duracionEpisodio = (id: IdEpisodio) => lineas[id].total;
 
 export const usarEpisodio = (id: IdEpisodio) => {
-  if (EP.id === id && EP.datos.id === id) return;
+  if (EP.id === id && EP.total === lineas[id].total) return;
   const l = lineas[id];
   Object.assign(E, l.eventos);
   EP.id = id;
   EP.total = l.total;
   EP.voz = l.voz;
-  EP.datos = datos.episodios.find((e) => e.id === id) as DatosEpisodio;
+  const base = id.replace(/-30$/, "");
+  EP.datos = datos.episodios.find((e) => e.id === base) as DatosEpisodio;
   CARGAS.splice(0, CARGAS.length, ...EP.datos.cargas);
 };
 
