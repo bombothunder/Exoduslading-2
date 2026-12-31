@@ -247,6 +247,20 @@ if (ID.endsWith("-rapido")) {
   }
 }
 
+// Cortes de cámara de los dibujados (dibujos/planos.json): barrido, golpe y destello suenan distinto
+if (ID.endsWith("-rapido")) {
+  const [a, b, c] = E.medio;
+  const anclas = { a, b, c, corte: a + Math.min(1.05, (b - a) * 0.55), oracion: E.entrego, vuelan: E.vuelan, cta: E.ctaEscribe };
+  const planos = JSON.parse(readFileSync(new URL("../src/cansado/dibujos/planos.json", import.meta.url)))[ID.replace("-rapido", "")] ?? [];
+  planos.forEach((pl, n) => {
+    const t = anclas[pl.ancla] + pl.mas;
+    if (n === 0) return;
+    if (pl.entra === "barrido") ruido(efectos, t - 0.13, 0.32, { desde: 700, hasta: 4200, forma: (x) => Math.sin(Math.PI * x) ** 2, g: 0.5, pan: n % 2 ? 0.4 : -0.4 });
+    if (pl.entra === "golpe") golpeGrave(efectos, t, 0.42, 95, 45, 0.3);
+    if (pl.entra === "destello") { ruido(efectos, t - 0.3, 0.36, { desde: 1200, hasta: 7000, forma: (x) => x * x, g: 0.34 }); brillo(efectos, t, 0.1); }
+  });
+}
+
 // ---------- exportar ----------
 const N0 = Math.floor((linea.inicio ?? 0) * SR); // en la versión rápida, lo anterior a `inicio` no se guarda
 if (linea.inicio) {

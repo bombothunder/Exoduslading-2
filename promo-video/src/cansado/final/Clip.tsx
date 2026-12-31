@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFr
 import lineas from "../episodios/lineas.json";
 import { COLORES, FUENTE, TEXTO } from "../estilo";
 import { E, EP, IdEpisodio, usarEpisodio } from "../tiempo";
+import { Direccion } from "../dibujos/Direccion";
 import { Bloque, Caja, Frase, Karaoke, Pop } from "./Textos";
 
 // Rápido con clip propio: cada tema tiene su historia, su lugar y su estilo (public/clips/<tema>.mp4).
@@ -15,7 +16,7 @@ export const Clip: React.FC<{ id: IdEpisodio; escena?: React.FC }> = ({ id, esce
     <AbsoluteFill style={{ background: "#000" }}>
       {Escena ? (
         <Sequence from={-Math.round(l.inicio * fps)}>
-          <ConEpisodio id={id}><Escena /></ConEpisodio>
+          <ConEpisodio id={id}><Direccion><Escena /></Direccion></ConEpisodio>
         </Sequence>
       ) : (
       <OffthreadVideo muted src={staticFile(`clips/${id.replace("-rapido", "")}.mp4`)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
