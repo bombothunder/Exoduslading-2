@@ -9,9 +9,26 @@ import { CansadoFinal, Episodio } from "./cansado/final/Final";
 import { Rapido, duracionRapido } from "./cansado/final/Rapido";
 import { Clip } from "./cansado/final/Clip";
 import { DibujoAnsiedad } from "./cansado/dibujos/Ansiedad";
+import { EscenaCansancio } from "./cansado/dibujos/Cansancio";
+import { EscenaMiedo } from "./cansado/dibujos/Miedo";
+import { EscenaSoledad } from "./cansado/dibujos/Soledad";
+import { EscenaCulpa } from "./cansado/dibujos/Culpa";
+import { EscenaDinero } from "./cansado/dibujos/Dinero";
+import { EscenaTristeza } from "./cansado/dibujos/Tristeza";
 import { PerfilFoto } from "./cansado/Perfil";
 import episodiosJson from "./cansado/episodios/episodios.json";
 import { duracionEpisodio, IdEpisodio } from "./cansado/tiempo";
+
+const dibujo = (id: string, escena: React.FC): React.FC => () => <Clip id={id as IdEpisodio} escena={escena} />;
+const DIBUJOS: Record<string, React.FC> = {
+  cansancio: dibujo("cansancio-rapido", EscenaCansancio),
+  miedo: dibujo("miedo-rapido", EscenaMiedo),
+  ansiedad: DibujoAnsiedad,
+  soledad: dibujo("soledad-rapido", EscenaSoledad),
+  culpa: dibujo("culpa-rapido", EscenaCulpa),
+  dinero: dibujo("dinero-rapido", EscenaDinero),
+  tristeza: dibujo("tristeza-rapido", EscenaTristeza),
+};
 
 const TOTAL = duracionEpisodio("cansancio");
 
@@ -86,14 +103,17 @@ export const RemotionRoot: React.FC = () => (
       )),
     )}
     {/* Rápidos dibujados con código, cada uno con su propia escena */}
-    <Composition
-      id="D3-ansiedad"
-      component={DibujoAnsiedad}
-      durationInFrames={Math.round(duracionRapido("ansiedad-rapido" as IdEpisodio) * 30)}
-      fps={30}
-      width={1080}
-      height={1920}
-    />
+    {episodiosJson.episodios.map((ep, n) => (
+      <Composition
+        key={`${ep.id}-dibujo`}
+        id={`D${n + 1}-${ep.id}`}
+        component={DIBUJOS[ep.id]}
+        durationInFrames={Math.round(duracionRapido(`${ep.id}-rapido` as IdEpisodio) * 30)}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+    ))}
     {/* Rápidos con clip propio: una historia distinta por tema */}
     {episodiosJson.episodios.map((ep, n) => (
       <Composition

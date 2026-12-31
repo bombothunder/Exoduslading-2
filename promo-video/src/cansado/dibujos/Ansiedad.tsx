@@ -4,8 +4,8 @@ import { COLORES } from "../estilo";
 import lineas from "../episodios/lineas.json";
 import { Estrellas, Luna } from "../escenarios/Cielo";
 import { Clip } from "../final/Clip";
-import { JesusDetalle } from "./JesusDetalle";
-import { CARGAS, E, IdEpisodio, JESUS_X, k, suave, SUELO } from "../tiempo";
+import { Cara, JesusEn, Lienzo, zoom } from "./comun";
+import { CARGAS, E, IdEpisodio, k, suave } from "../tiempo";
 
 // Ansiedad: insomnio visto desde arriba, con los pensamientos girando sobre la cama.
 // 1) remolino  2) los ojos  3) Jesús lo congela  4) primer plano  5) los pensamientos se van  6) duerme y Jesús vela
@@ -13,63 +13,6 @@ import { CARGAS, E, IdEpisodio, JESUS_X, k, suave, SUELO } from "../tiempo";
 const LINEA = "#2a1d17";
 const PIEL = "#eab48c";
 const SOMBRA = "#d0956d";
-const PELO = "#3a2418";
-
-// ---------- cara de frente ----------
-const Cara: React.FC<{ t: number; dormido: number; alerta: number }> = ({ t, dormido, alerta }) => {
-  const salto = Math.floor(t * 5);
-  const px = alerta * (random(`px${salto}`) - 0.5) * 16;
-  const py = alerta * (random(`py${salto}`) - 0.5) * 12;
-  const parpado = 1 - dormido;
-  return (
-    <g strokeLinecap="round" strokeLinejoin="round">
-      {[-98, 98].map((x) => (
-        <ellipse key={x} cx={x} cy={8} rx={18} ry={26} fill={SOMBRA} stroke={LINEA} strokeWidth={5} />
-      ))}
-      <ellipse cx={0} cy={0} rx={98} ry={112} fill={PIEL} stroke={LINEA} strokeWidth={6} />
-      {/* ojeras */}
-      {[-38, 38].map((x) => (
-        <path key={x} d={`M ${x - 24} 24 Q ${x} 42 ${x + 24} 24`} stroke="#a8708a" strokeWidth={7} fill="none" opacity={0.75 * parpado} />
-      ))}
-      <path d="M -92 34 C -88 92 -46 112 0 112 C 46 112 88 92 92 34 C 74 66 44 62 0 60 C -44 62 -74 66 -92 34 Z" fill="#8a6a5c" opacity={0.3} />
-      {dormido > 0.5 ? (
-        <path d="M -22 82 Q 0 100 22 82" stroke="#7a3a30" strokeWidth={7} fill="none" />
-      ) : (
-        <path d={`M -20 ${90 + Math.sin(t * 30) * 2} Q 0 ${76 + Math.sin(t * 26) * 2} 20 ${90 - Math.sin(t * 30) * 2}`} stroke="#7a3a30" strokeWidth={7} fill="none" />
-      )}
-      <path d="M -4 12 Q -14 36 6 38" stroke={SOMBRA} strokeWidth={7} fill="none" />
-      {/* ojos */}
-      {[-38, 38].map((x) => (
-        <g key={x}>
-          {dormido < 0.85 ? (
-            <g transform={`translate(${x}, -4) scale(1, ${Math.max(0.12, parpado)})`}>
-              <ellipse rx={25 + 3 * alerta} ry={27 + 5 * alerta} fill="#fff" stroke={LINEA} strokeWidth={5} />
-              <circle cx={px} cy={py} r={10} fill="#2a1a12" />
-              <circle cx={px + 4} cy={py - 4} r={3.4} fill="#fff" />
-              {/* venitas del cansancio */}
-              <path d="M -24 6 l 10 -2 M 24 8 l -9 -3 M -20 -12 l 8 4" stroke="#e58b8b" strokeWidth={2.4} />
-            </g>
-          ) : (
-            <path d={`M ${x - 24} -2 Q ${x} 16 ${x + 24} -2`} stroke={LINEA} strokeWidth={7} fill="none" />
-          )}
-          <path
-            d={x < 0 ? `M -66 ${-46 + 8 * dormido} Q -40 ${-62 + 10 * dormido} -14 ${-60 + 20 * dormido}` : `M 66 ${-46 + 8 * dormido} Q 40 ${-62 + 10 * dormido} 14 ${-60 + 20 * dormido}`}
-            stroke={PELO}
-            strokeWidth={13}
-            fill="none"
-          />
-        </g>
-      ))}
-      <path
-        d="M -102 -10 C -122 -96 -70 -152 0 -148 C 70 -152 122 -96 102 -10 C 90 -50 78 -72 56 -84 C 40 -66 12 -92 -8 -80 C -30 -92 -44 -66 -62 -80 C -82 -66 -92 -44 -102 -10 Z"
-        fill={PELO}
-        stroke={LINEA}
-        strokeWidth={6}
-      />
-      <path d="M -58 -122 Q -10 -140 44 -126" stroke="#6a4632" strokeWidth={8} fill="none" />
-    </g>
-  );
-};
 
 // ---------- pensamientos ----------
 const Reloj: React.FC<{ giro: number }> = ({ giro }) => (
@@ -236,19 +179,6 @@ const Defs = () => (
     </linearGradient>
   </defs>
 );
-const Lienzo: React.FC<{ children: React.ReactNode; transform?: string }> = ({ children, transform }) => (
-  <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-    <g transform={transform}>{children}</g>
-  </svg>
-);
-// Coloca a Jesús con los pies en (x, y) y el tamaño dado
-const JesusEn: React.FC<{ x: number; y: number; z: number; habla: number[][]; mira?: number; baja?: number; brazos?: [number, number] }> = ({ x, y, z, ...resto }) => (
-  <AbsoluteFill style={{ transformOrigin: "0 0", transform: `translate(${x - JESUS_X * z}px, ${y - SUELO * z}px) scale(${z})` }}>
-    <JesusDetalle {...resto} />
-  </AbsoluteFill>
-);
-const zoom = (z: number, cx: number, cy: number, giro = 0) => `translate(${cx} ${cy}) rotate(${giro}) scale(${z}) translate(${-cx} ${-cy})`;
-
 const Escena: React.FC = () => {
   const { fps } = useVideoConfig();
   const t = useCurrentFrame() / fps;

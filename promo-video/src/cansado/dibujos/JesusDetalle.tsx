@@ -78,7 +78,7 @@ const Brazo: React.FC<{ s: number; giro: number }> = ({ s, giro }) => (
   </g>
 );
 
-export const JesusDetalle: React.FC<{ habla?: number[][]; mira?: number; baja?: number; brazos?: [number, number] }> = ({ habla = [], mira = 0, baja = 0, brazos = [58, 58] }) => {
+export const JesusDetalle: React.FC<{ habla?: number[][]; mira?: number; baja?: number; brazos?: [number, number]; lagrima?: number }> = ({ habla = [], mira = 0, baja = 0, brazos = [58, 58], lagrima = 0 }) => {
   const { fps } = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const ancho = 600 * TAMANO;
@@ -200,6 +200,12 @@ export const JesusDetalle: React.FC<{ habla?: number[][]; mira?: number; baja?: 
           <g transform="translate(27, -462)"><Ojo mira={mira} abierto={abierto} baja={baja} /></g>
           <g transform="translate(-27, -462) scale(-1, 1)"><Ojo mira={-mira} abierto={abierto} baja={baja} /></g>
 
+          {lagrima > 0 && (
+            <g>
+              <path d={`M -31 -450 L -33 ${-450 + 34 * Math.min(1, lagrima)}`} stroke="#d8f1ff" strokeWidth={3} strokeLinecap="round" opacity={0.75} />
+              <path d="M 0 -9 Q 7 3 0 7 Q -7 3 0 -9" fill="#bfe8ff" stroke="#5aa6d6" strokeWidth={1.4} transform={`translate(-33, ${-448 + 36 * Math.min(1, lagrima)})`} />
+            </g>
+          )}
           {/* pelo de adelante, con raya al medio y mechones */}
           {[-1, 1].map((s) => (
             <g key={s} transform={lado(s)}>

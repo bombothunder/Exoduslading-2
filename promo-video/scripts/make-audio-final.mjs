@@ -211,6 +211,42 @@ if (ID === "ansiedad-rapido") {
   golpeGrave(efectos, fin, 0.8, 75, 34, 1); // silencio de golpe
 }
 
+// Sonidos propios de cada historia dibujada, en segundos desde el primer cuadro
+if (ID.endsWith("-rapido")) {
+  const o = linea.inicio, jesus = E.medio[1], vuelan = E.vuelan;
+  const soplo = (t, len, desde, hasta, g, pan = 0) => ruido(efectos, t, len, { desde, hasta, forma: (x) => Math.sin(Math.PI * x), g, pan });
+  const metal = (t, g, pan = 0) => [1900, 2750, 4100].forEach((f) => add(efectos, t, 0.16, (x) => Math.sin(2 * Math.PI * f * x) * Math.exp(-x * 34), pan, g));
+  if (ID === "miedo-rapido") {
+    for (let t = o; t < jesus - 0.05; t += 0.24) golpeGrave(efectos, t, 0.34, 120, 60, 0.13); // pisadas
+    soplo(o, jesus - o, 300, 900, 0.3);
+    add(efectos, vuelan + 0.5, 0.38, (x) => Math.sin(2 * Math.PI * (720 * x + 260 * Math.sin(Math.PI * x / 0.38) * 0.2)) * Math.sin(Math.PI * x / 0.38), 0.2, 0.13); // maullido
+  }
+  if (ID === "dinero-rapido") {
+    for (let t = o, n = 0; t < jesus - 0.1; t += 0.13, n++) soplo(t, 0.11, 5200, 2600, 0.3, n % 2 ? 0.5 : -0.5); // papeles
+    golpeGrave(efectos, jesus, 0.7, 90, 45, 0.5); // puerta
+    soplo(jesus + 0.15, 1.2, 1800, 250, 0.4);
+  }
+  if (ID === "soledad-rapido") {
+    for (let t = o, n = 0; t < jesus - 0.1; t += n % 2 ? 0.3 : 0.14, n++) golpeGrave(efectos, t, 0.3, 150, 90, 0.09); // tren
+    soplo(o, jesus - o, 500, 1700, 0.34);
+  }
+  if (ID === "culpa-rapido") {
+    for (let t = o, n = 0; t < jesus - 0.15; t += 0.19, n++) metal(t, 0.07, n % 2 ? 0.3 : -0.3); // cadena
+    golpeGrave(efectos, jesus + 0.3, 0.8, 85, 40, 0.6); // reja
+    [0, 0.05, 0.12, 0.2].forEach((d) => metal(vuelan + d, 0.12)); // se rompe
+    for (let n = 0; n < 7; n++) soplo(vuelan + 0.2 + n * 0.11, 0.09, 900, 500, 0.4, n % 2 ? 0.6 : -0.6); // alas
+  }
+  if (ID === "cansancio-rapido") {
+    for (let t = o; t < jesus - 0.1; t += 0.4) { golpeGrave(efectos, t, 0.6, 80, 38, 0.3); soplo(t, 0.22, 500, 200, 0.4); }
+    for (let n = 0; n < 6; n++) golpeGrave(efectos, vuelan - 0.1 + n * 0.17, 0.75 - n * 0.1, 75, 34, 0.35); // la roca rueda
+  }
+  if (ID === "tristeza-rapido") {
+    golpeGrave(efectos, o + 0.12, 0.8, 120, 40, 0.5);
+    for (let n = 0; n < 12; n++) add(efectos, o + 0.12 + n * 0.045, 0.3, (x) => Math.sin(2 * Math.PI * (2300 + ((n * 977) % 2600)) * x) * Math.exp(-x * 18), n % 2 ? 0.6 : -0.6, 0.09); // cristal
+    ruido(efectos, o, E.entrego - o + 0.3, { desde: 3000, hasta: 2400, forma: (x) => Math.min(1, (1 - x) * 4), g: 0.13 }); // lluvia
+  }
+}
+
 // ---------- exportar ----------
 const N0 = Math.floor((linea.inicio ?? 0) * SR); // en la versión rápida, lo anterior a `inicio` no se guarda
 if (linea.inicio) {
