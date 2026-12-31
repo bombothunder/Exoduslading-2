@@ -201,6 +201,87 @@
       }
     ]
   },
+  "cansancio-rapido": {
+    "total": 23.5,
+    "inicio": 11.57,
+    "habla": [
+      [
+        11.59,
+        13.55
+      ],
+      [
+        13.75,
+        15.94
+      ],
+      [
+        16.14,
+        18.15
+      ]
+    ],
+    "eventos": {
+      "corto": true,
+      "caida": 0,
+      "cargas": [
+        1.87,
+        2.44,
+        2.94,
+        3.44
+      ],
+      "versiculo": 4.24,
+      "quedate": 3.54,
+      "versoVoz": 4.39,
+      "versoFin": 8.47,
+      "noDijo": 8.62,
+      "sello": 8.92,
+      "tachado": 9.12,
+      "negro": 9.42,
+      "lago": 9.77,
+      "medio": [
+        11.57,
+        13.63,
+        16.02
+      ],
+      "camina": 13.63,
+      "noTeToca": 16.02,
+      "entrego": 18.25,
+      "repite": 18.05,
+      "entregoVoz": 18.35,
+      "entregoFin": 20.29,
+      "vuelan": 19.05,
+      "suelta": 20.09,
+      "amen": 21.74,
+      "acorde": 21.79,
+      "cuarto": 25.5,
+      "ctaPregunta": 20.59,
+      "ctaEscribe": 20.59,
+      "ctaEnvia": 20.59,
+      "guardalo": 20.59,
+      "ctaCuenta": 20.59,
+      "cta": 20.59
+    },
+    "voz": [
+      {
+        "archivo": "voz2/10-ven.mp3",
+        "en": 11.59
+      },
+      {
+        "archivo": "voz2/11-descanso.mp3",
+        "en": 13.75
+      },
+      {
+        "archivo": "voz2/12-notetoca.mp3",
+        "en": 16.14
+      },
+      {
+        "archivo": "voz2/14-entrego.mp3",
+        "en": 18.35
+      },
+      {
+        "archivo": "voz2/17-cta-corto.mp3",
+        "en": 20.64
+      }
+    ]
+  },
   "miedo": {
     "total": 46.3,
     "eventos": {
@@ -400,6 +481,87 @@
       {
         "archivo": "voz2/17-cta-corto.mp3",
         "en": 25.78
+      }
+    ]
+  },
+  "miedo-rapido": {
+    "total": 26.2,
+    "inicio": 15.2,
+    "habla": [
+      [
+        15.22,
+        16.6
+      ],
+      [
+        16.8,
+        18.89
+      ],
+      [
+        19.09,
+        20.45
+      ]
+    ],
+    "eventos": {
+      "corto": true,
+      "caida": 0,
+      "cargas": [
+        1.71,
+        2.78,
+        3.49,
+        4.17
+      ],
+      "versiculo": 5.13,
+      "quedate": 4.43,
+      "versoVoz": 5.28,
+      "versoFin": 12.1,
+      "noDijo": 12.25,
+      "sello": 12.55,
+      "tachado": 12.75,
+      "negro": 13.05,
+      "lago": 13.4,
+      "medio": [
+        15.2,
+        16.68,
+        18.97
+      ],
+      "camina": 16.68,
+      "noTeToca": 18.97,
+      "entrego": 20.55,
+      "repite": 20.35,
+      "entregoVoz": 20.65,
+      "entregoFin": 23,
+      "vuelan": 21.35,
+      "suelta": 22.8,
+      "amen": 24.45,
+      "acorde": 24.5,
+      "cuarto": 28.2,
+      "ctaPregunta": 23.3,
+      "ctaEscribe": 23.3,
+      "ctaEnvia": 23.3,
+      "guardalo": 23.3,
+      "ctaCuenta": 23.3,
+      "cta": 23.3
+    },
+    "voz": [
+      {
+        "archivo": "eps/miedo/08.mp3",
+        "en": 15.22
+      },
+      {
+        "archivo": "eps/miedo/09.mp3",
+        "en": 16.8
+      },
+      {
+        "archivo": "eps/miedo/10.mp3",
+        "en": 19.09
+      },
+      {
+        "archivo": "eps/miedo/11.mp3",
+        "en": 20.65
+      },
+      {
+        "archivo": "voz2/17-cta-corto.mp3",
+        "en": 23.35
       }
     ]
   },
@@ -605,6 +767,87 @@
       }
     ]
   },
+  "ansiedad-rapido": {
+    "total": 28.7,
+    "inicio": 17.72,
+    "habla": [
+      [
+        17.74,
+        19.8
+      ],
+      [
+        20,
+        21
+      ],
+      [
+        21.2,
+        22.79
+      ]
+    ],
+    "eventos": {
+      "corto": true,
+      "caida": 0,
+      "cargas": [
+        2.1,
+        2.76,
+        3.38,
+        4.3
+      ],
+      "versiculo": 6.35,
+      "quedate": 5.65,
+      "versoVoz": 6.5,
+      "versoFin": 14.62,
+      "noDijo": 14.77,
+      "sello": 15.07,
+      "tachado": 15.27,
+      "negro": 15.57,
+      "lago": 15.92,
+      "medio": [
+        17.72,
+        19.88,
+        21.08
+      ],
+      "camina": 19.88,
+      "noTeToca": 21.08,
+      "entrego": 22.89,
+      "repite": 22.69,
+      "entregoVoz": 22.99,
+      "entregoFin": 25.5,
+      "vuelan": 23.69,
+      "suelta": 25.3,
+      "amen": 26.95,
+      "acorde": 27,
+      "cuarto": 30.7,
+      "ctaPregunta": 25.8,
+      "ctaEscribe": 25.8,
+      "ctaEnvia": 25.8,
+      "guardalo": 25.8,
+      "ctaCuenta": 25.8,
+      "cta": 25.8
+    },
+    "voz": [
+      {
+        "archivo": "eps/ansiedad/08.mp3",
+        "en": 17.74
+      },
+      {
+        "archivo": "eps/ansiedad/09.mp3",
+        "en": 20
+      },
+      {
+        "archivo": "eps/ansiedad/10.mp3",
+        "en": 21.2
+      },
+      {
+        "archivo": "eps/ansiedad/11.mp3",
+        "en": 22.99
+      },
+      {
+        "archivo": "voz2/17-cta-corto.mp3",
+        "en": 25.85
+      }
+    ]
+  },
   "soledad": {
     "total": 46,
     "eventos": {
@@ -804,6 +1047,87 @@
       {
         "archivo": "voz2/17-cta-corto.mp3",
         "en": 25.41
+      }
+    ]
+  },
+  "soledad-rapido": {
+    "total": 25.8,
+    "inicio": 15.22,
+    "habla": [
+      [
+        15.24,
+        16.81
+      ],
+      [
+        17.01,
+        18.24
+      ],
+      [
+        18.44,
+        20.21
+      ]
+    ],
+    "eventos": {
+      "corto": true,
+      "caida": 0,
+      "cargas": [
+        1.94,
+        2.65,
+        3.62,
+        4.38
+      ],
+      "versiculo": 5.39,
+      "quedate": 4.69,
+      "versoVoz": 5.54,
+      "versoFin": 12.12,
+      "noDijo": 12.27,
+      "sello": 12.57,
+      "tachado": 12.77,
+      "negro": 13.07,
+      "lago": 13.42,
+      "medio": [
+        15.22,
+        16.89,
+        18.32
+      ],
+      "camina": 16.89,
+      "noTeToca": 18.32,
+      "entrego": 20.31,
+      "repite": 20.11,
+      "entregoVoz": 20.41,
+      "entregoFin": 22.63,
+      "vuelan": 21.11,
+      "suelta": 22.43,
+      "amen": 24.08,
+      "acorde": 24.13,
+      "cuarto": 27.8,
+      "ctaPregunta": 22.93,
+      "ctaEscribe": 22.93,
+      "ctaEnvia": 22.93,
+      "guardalo": 22.93,
+      "ctaCuenta": 22.93,
+      "cta": 22.93
+    },
+    "voz": [
+      {
+        "archivo": "eps/soledad/08.mp3",
+        "en": 15.24
+      },
+      {
+        "archivo": "eps/soledad/09.mp3",
+        "en": 17.01
+      },
+      {
+        "archivo": "eps/soledad/10.mp3",
+        "en": 18.44
+      },
+      {
+        "archivo": "eps/soledad/11.mp3",
+        "en": 20.41
+      },
+      {
+        "archivo": "voz2/17-cta-corto.mp3",
+        "en": 22.98
       }
     ]
   },
@@ -1009,6 +1333,87 @@
       }
     ]
   },
+  "culpa-rapido": {
+    "total": 24.5,
+    "inicio": 14.39,
+    "habla": [
+      [
+        14.41,
+        16.21
+      ],
+      [
+        16.41,
+        17.67
+      ],
+      [
+        17.87,
+        18.7
+      ]
+    ],
+    "eventos": {
+      "corto": true,
+      "caida": 0,
+      "cargas": [
+        1.74,
+        2.47,
+        3.23,
+        3.93
+      ],
+      "versiculo": 4.79,
+      "quedate": 4.09,
+      "versoVoz": 4.94,
+      "versoFin": 11.29,
+      "noDijo": 11.44,
+      "sello": 11.74,
+      "tachado": 11.94,
+      "negro": 12.24,
+      "lago": 12.59,
+      "medio": [
+        14.39,
+        16.29,
+        17.75
+      ],
+      "camina": 16.29,
+      "noTeToca": 17.75,
+      "entrego": 18.8,
+      "repite": 18.8,
+      "entregoVoz": 18.9,
+      "entregoFin": 21.38,
+      "vuelan": 19.6,
+      "suelta": 21.18,
+      "amen": 22.83,
+      "acorde": 22.88,
+      "cuarto": 26.5,
+      "ctaPregunta": 21.68,
+      "ctaEscribe": 21.68,
+      "ctaEnvia": 21.68,
+      "guardalo": 21.68,
+      "ctaCuenta": 21.68,
+      "cta": 21.68
+    },
+    "voz": [
+      {
+        "archivo": "eps/culpa/08.mp3",
+        "en": 14.41
+      },
+      {
+        "archivo": "eps/culpa/09.mp3",
+        "en": 16.41
+      },
+      {
+        "archivo": "eps/culpa/10.mp3",
+        "en": 17.87
+      },
+      {
+        "archivo": "eps/culpa/11.mp3",
+        "en": 18.9
+      },
+      {
+        "archivo": "voz2/17-cta-corto.mp3",
+        "en": 21.73
+      }
+    ]
+  },
   "dinero": {
     "total": 44.8,
     "eventos": {
@@ -1211,6 +1616,87 @@
       }
     ]
   },
+  "dinero-rapido": {
+    "total": 24.2,
+    "inicio": 13.28,
+    "habla": [
+      [
+        13.3,
+        16.07
+      ],
+      [
+        16.27,
+        17.6
+      ],
+      [
+        17.8,
+        18.79
+      ]
+    ],
+    "eventos": {
+      "corto": true,
+      "caida": 0,
+      "cargas": [
+        1.6,
+        2.25,
+        2.86,
+        3.62
+      ],
+      "versiculo": 4.52,
+      "quedate": 3.82,
+      "versoVoz": 4.67,
+      "versoFin": 10.18,
+      "noDijo": 10.33,
+      "sello": 10.63,
+      "tachado": 10.83,
+      "negro": 11.13,
+      "lago": 11.48,
+      "medio": [
+        13.28,
+        16.15,
+        17.68
+      ],
+      "camina": 16.15,
+      "noTeToca": 17.68,
+      "entrego": 18.89,
+      "repite": 18.73,
+      "entregoVoz": 18.99,
+      "entregoFin": 21.08,
+      "vuelan": 19.69,
+      "suelta": 20.88,
+      "amen": 22.53,
+      "acorde": 22.58,
+      "cuarto": 26.2,
+      "ctaPregunta": 21.38,
+      "ctaEscribe": 21.38,
+      "ctaEnvia": 21.38,
+      "guardalo": 21.38,
+      "ctaCuenta": 21.38,
+      "cta": 21.38
+    },
+    "voz": [
+      {
+        "archivo": "eps/dinero/08.mp3",
+        "en": 13.3
+      },
+      {
+        "archivo": "eps/dinero/09.mp3",
+        "en": 16.27
+      },
+      {
+        "archivo": "eps/dinero/10.mp3",
+        "en": 17.8
+      },
+      {
+        "archivo": "eps/dinero/11.mp3",
+        "en": 18.99
+      },
+      {
+        "archivo": "voz2/17-cta-corto.mp3",
+        "en": 21.43
+      }
+    ]
+  },
   "tristeza": {
     "total": 43.7,
     "eventos": {
@@ -1410,6 +1896,87 @@
       {
         "archivo": "voz2/17-cta-corto.mp3",
         "en": 22.27
+      }
+    ]
+  },
+  "tristeza-rapido": {
+    "total": 22.7,
+    "inicio": 12.89,
+    "habla": [
+      [
+        12.91,
+        15.18
+      ],
+      [
+        15.38,
+        16.51
+      ],
+      [
+        16.71,
+        17.8
+      ]
+    ],
+    "eventos": {
+      "corto": true,
+      "caida": 0,
+      "cargas": [
+        1.6,
+        2.31,
+        3.04,
+        3.83
+      ],
+      "versiculo": 4.89,
+      "quedate": 4.19,
+      "versoVoz": 5.04,
+      "versoFin": 9.79,
+      "noDijo": 9.94,
+      "sello": 10.24,
+      "tachado": 10.44,
+      "negro": 10.74,
+      "lago": 11.09,
+      "medio": [
+        12.89,
+        15.26,
+        16.59
+      ],
+      "camina": 15.26,
+      "noTeToca": 16.59,
+      "entrego": 17.9,
+      "repite": 17.7,
+      "entregoVoz": 18,
+      "entregoFin": 19.49,
+      "vuelan": 18.7,
+      "suelta": 19.6,
+      "amen": 21.25,
+      "acorde": 21.3,
+      "cuarto": 24.7,
+      "ctaPregunta": 19.79,
+      "ctaEscribe": 19.79,
+      "ctaEnvia": 19.79,
+      "guardalo": 19.79,
+      "ctaCuenta": 19.79,
+      "cta": 19.79
+    },
+    "voz": [
+      {
+        "archivo": "eps/tristeza/08.mp3",
+        "en": 12.91
+      },
+      {
+        "archivo": "eps/tristeza/09.mp3",
+        "en": 15.38
+      },
+      {
+        "archivo": "eps/tristeza/10.mp3",
+        "en": 16.71
+      },
+      {
+        "archivo": "eps/tristeza/11.mp3",
+        "en": 18
+      },
+      {
+        "archivo": "voz2/17-cta-corto.mp3",
+        "en": 19.84
       }
     ]
   }

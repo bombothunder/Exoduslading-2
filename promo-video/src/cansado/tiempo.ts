@@ -30,7 +30,7 @@ export const usarEpisodio = (id: IdEpisodio) => {
   EP.id = id;
   EP.total = l.total;
   EP.voz = l.voz;
-  const base = id.replace(/-30$/, "");
+  const base = id.replace(/-(30|rapido)$/, "");
   EP.datos = datos.episodios.find((e) => e.id === base) as DatosEpisodio;
   CARGAS.splice(0, CARGAS.length, ...EP.datos.cargas);
 };

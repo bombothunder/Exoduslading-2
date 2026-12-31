@@ -14,7 +14,8 @@ const TUNICA_SOMBRA = "#d9cfbf";
 const FAJA = "#d9a441";
 const TAMANO = 0.85;
 
-export const Jesus: React.FC = () => {
+// habla: tramos [desde, hasta] en los que mueve la boca · deFrente: mira a cámara (opcionales)
+export const Jesus: React.FC<{ habla?: number[][]; deFrente?: boolean }> = ({ habla, deFrente }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -33,6 +34,9 @@ export const Jesus: React.FC = () => {
   const brazo = 58 * abrir + Math.sin(t * 1.8) * 4 * abrir;
   const respiro = 1 + Math.sin(t * 2) * 0.008;
   const ancho = 600 * TAMANO;
+  const hablando = habla?.some(([a, b]) => t >= a && t <= b - 0.08) ?? false;
+  const boca = hablando ? 3 + 9 * Math.abs(Math.sin(t * 11) * Math.sin(t * 4.3 + 1)) : 0;
+  const ojo = habla && t % 2.7 > 2.58 ? 0.12 : 1;
 
   return (
     <div
@@ -125,7 +129,11 @@ export const Jesus: React.FC = () => {
             stroke={LINEA}
             strokeWidth={4}
           />
-          <path d="M -18 -404 Q 0 -390 18 -404" stroke="#8a3a34" strokeWidth={5} fill="none" strokeLinecap="round" />
+          {boca > 0 ? (
+            <ellipse cx={0} cy={-400} rx={14} ry={boca} fill="#6b231f" stroke="#8a3a34" strokeWidth={3} />
+          ) : (
+            <path d="M -18 -404 Q 0 -390 18 -404" stroke="#8a3a34" strokeWidth={5} fill="none" strokeLinecap="round" />
+          )}
           <path d="M -24 -418 C -12 -426 -2 -422 0 -418 C 2 -422 12 -426 24 -418 C 12 -412 2 -414 0 -416 C -2 -414 -12 -412 -24 -418 Z" fill="#3a2214" />
           {/* nariz, mejillas, cejas y ojos que miran al hombre */}
           <path d="M -2 -454 Q -10 -436 2 -432" stroke={PIEL_SOMBRA} strokeWidth={4} fill="none" strokeLinecap="round" />
@@ -134,10 +142,10 @@ export const Jesus: React.FC = () => {
           <path d="M -40 -482 Q -26 -490 -12 -484" stroke={PELO} strokeWidth={6} fill="none" strokeLinecap="round" />
           <path d="M 12 -484 Q 26 -490 40 -482" stroke={PELO} strokeWidth={6} fill="none" strokeLinecap="round" />
           {[-26, 26].map((cx) => (
-            <g key={cx}>
-              <ellipse cx={cx} cy={-462} rx={9} ry={11} fill="#fff" stroke={LINEA} strokeWidth={2.5} />
-              <circle cx={cx - 3} cy={-461} r={5.5} fill="#2a1a12" />
-              <circle cx={cx - 1} cy={-464} r={1.8} fill="#fff" />
+            <g key={cx} transform={ojo < 1 ? `translate(0, ${-462 * (1 - ojo)}) scale(1, ${ojo})` : undefined}>
+              <ellipse cx={cx} cy={deFrente ? -460 : -462} rx={9} ry={deFrente ? 8.5 : 11} fill="#fff" stroke={LINEA} strokeWidth={2.5} />
+              <circle cx={deFrente ? cx : cx - 3} cy={-461} r={deFrente ? 6.5 : 5.5} fill="#2a1a12" />
+              <circle cx={deFrente ? cx + 2 : cx - 1} cy={-464} r={1.8} fill="#fff" />
             </g>
           ))}
         </g>

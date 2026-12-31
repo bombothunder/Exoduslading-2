@@ -39,7 +39,7 @@ export const Caja: React.FC<{ children: React.ReactNode; color?: string; texto?:
 );
 
 // Entrada tipo pop: crece un poco de más y vuelve, en ~0.25 s
-const Pop: React.FC<{ desde: number; children: React.ReactNode; style?: React.CSSProperties; golpe?: boolean }> = ({
+export const Pop: React.FC<{ desde: number; children: React.ReactNode; style?: React.CSSProperties; golpe?: boolean }> = ({
   desde,
   children,
   style,
@@ -66,7 +66,7 @@ const Pop: React.FC<{ desde: number; children: React.ReactNode; style?: React.CS
 };
 
 // Bloque de texto visible entre `desde` y `hasta`, en la mitad de arriba
-const Bloque: React.FC<{ desde: number; hasta: number; children: React.ReactNode; gap?: number }> = ({
+export const Bloque: React.FC<{ desde: number; hasta: number; children: React.ReactNode; gap?: number }> = ({
   desde,
   hasta,
   children,
@@ -101,7 +101,7 @@ const Bloque: React.FC<{ desde: number; hasta: number; children: React.ReactNode
 };
 
 // Karaoke: las palabras se encienden a medida que la voz las dice
-const Karaoke: React.FC<{
+export const Karaoke: React.FC<{
   palabras: string[];
   desde: number;
   hasta: number;
@@ -134,7 +134,7 @@ const Karaoke: React.FC<{
 };
 
 // Una frase con una parte opcional en recuadro (dorado o rojo)
-const Frase: React.FC<{ antes: string; caja?: string; cajaRoja?: string; despues: string }> = ({ antes, caja, cajaRoja, despues }) => {
+export const Frase: React.FC<{ antes: string; caja?: string; cajaRoja?: string; despues: string }> = ({ antes, caja, cajaRoja, despues }) => {
   const recuadro = caja ? <Caja>{caja}</Caja> : cajaRoja ? <Caja color={ROJO} texto="#fff">{cajaRoja}</Caja> : null;
   // El recuadro y la puntuación que lo sigue no se separan de línea
   const m = despues.match(/^([^\s]*)(.*)$/s);

@@ -130,6 +130,46 @@ const construir = (ep, corto) => {
   return { total, eventos: ev, voz };
 };
 
+// Versión rápida (~11 s): empieza con Jesús hablando en el primer cuadro.
+// Usa la misma línea de la corta y arranca a verla desde `inicio` (lo anterior no se muestra);
+// los tiempos siguen siendo absolutos, así los personajes y el lago no cambian.
+const construirRapido = (ep, corta) => {
+  const T = tomas(ep);
+  const ev = { ...corta.eventos };
+  const inicio = r2(ev.lago + 1.8);
+  const voz = [];
+  const pon = (archivo, en) => {
+    voz.push({ archivo, en: r2(en) });
+    return en + dur(archivo);
+  };
+  const PAUSA = 0.2;
+  let t = inicio + 0.02;
+  ev.medio = [];
+  const habla = T.medio.map((archivo, i) => {
+    ev.medio.push(r2(i === 0 ? inicio : t - 0.12));
+    const desde = t;
+    const hasta = pon(archivo, t);
+    t = hasta + PAUSA;
+    return [r2(desde), r2(hasta)];
+  });
+  ev.camina = ev.medio[1];
+  ev.noTeToca = ev.medio[2];
+  ev.entrego = r2(t - 0.1);
+  ev.repite = r2(Math.max(ev.entrego - 0.2, ev.noTeToca + 1.05));
+  ev.entregoVoz = r2(t);
+  ev.entregoFin = r2(pon(T.oracion, t));
+  ev.vuelan = r2(ev.entregoVoz + 0.7);
+  ev.suelta = r2(Math.max(ev.entregoFin - 0.2, ev.vuelan + 0.9));
+  ev.cta = r2(ev.entregoFin + 0.3);
+  const fin = pon(CTA_CORTO, ev.cta + 0.05);
+  ev.amen = r2(ev.suelta + 1.65);
+  ev.acorde = r2(ev.amen + 0.05);
+  const total = Math.ceil(Math.max(fin + 0.7, ev.suelta + 2.7) * 10) / 10;
+  ev.cuarto = r2(total + 2); // el cuarto no se llega a ver
+  ev.ctaPregunta = ev.ctaEscribe = ev.ctaEnvia = ev.guardalo = ev.ctaCuenta = ev.cta;
+  return { total, inicio, habla, eventos: ev, voz };
+};
+
 const lineas = {};
 for (const ep of datos.episodios) {
   if (ep.lineaFija) {
@@ -152,7 +192,8 @@ for (const ep of datos.episodios) {
     lineas[ep.id] = construir(ep, false);
   }
   lineas[`${ep.id}-30`] = construir(ep, true);
+  lineas[`${ep.id}-rapido`] = construirRapido(ep, lineas[`${ep.id}-30`]);
 }
 
 writeFileSync(`${raiz}src/cansado/episodios/lineas.json`, JSON.stringify(lineas, null, 2) + "\n");
-for (const [id, l] of Object.entries(lineas)) console.log(id.padEnd(14), `${l.total.toFixed(1)} s`);
+for (const [id, l] of Object.entries(lineas)) console.log(id.padEnd(14), `${(l.total - (l.inicio ?? 0)).toFixed(1)} s`);

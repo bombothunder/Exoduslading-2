@@ -3,6 +3,7 @@
   "episodios": [
     {
       "id": "cansancio",
+      "rapido": "Si hoy no puedes más:",
       "titulo": "Cansado de cargarlo todo",
       "gancho": { "antes": "¿Cansado de ", "caja": "cargarlo todo", "despues": " solo?" },
       "cargas": ["DEUDAS", "CULPA", "MIEDO", "TRABAJO"],
@@ -23,6 +24,7 @@
     },
     {
       "id": "miedo",
+      "rapido": "Si hoy tienes miedo:",
       "titulo": "¿Tienes miedo de lo que viene?",
       "gancho": { "antes": "¿Tienes ", "caja": "miedo", "despues": " de lo que viene?" },
       "cargas": ["FUTURO", "SALUD", "DINERO", "SOLEDAD"],
@@ -42,6 +44,7 @@
     },
     {
       "id": "ansiedad",
+      "rapido": "Si tu mente no se apaga:",
       "titulo": "¿Tu mente no se apaga?",
       "gancho": { "antes": "¿Tu mente ", "caja": "no se apaga", "despues": " ni de noche?" },
       "cargas": ["PENDIENTES", "CUENTAS", "OPINIONES", "MAÑANA"],
@@ -61,6 +64,7 @@
     },
     {
       "id": "soledad",
+      "rapido": "Si hoy te sientes solo:",
       "titulo": "¿Te sientes solo?",
       "gancho": { "antes": "¿Te sientes ", "caja": "solo", "despues": " aunque estés rodeado?" },
       "cargas": ["SILENCIO", "RECHAZO", "DISTANCIA", "NOCHES"],
@@ -80,6 +84,7 @@
     },
     {
       "id": "culpa",
+      "rapido": "Si no logras perdonarte:",
       "titulo": "¿Sigues cargando lo que hiciste?",
       "gancho": { "antes": "¿Sigues cargando ", "caja": "lo que hiciste", "despues": "?" },
       "cargas": ["ERRORES", "VERGÜENZA", "PASADO", "CULPA"],
@@ -99,6 +104,7 @@
     },
     {
       "id": "dinero",
+      "rapido": "Si hoy te ahogan las cuentas:",
       "titulo": "¿Las cuentas no te dejan dormir?",
       "gancho": { "antes": "¿Las ", "caja": "cuentas", "despues": " no te dejan dormir?" },
       "cargas": ["DEUDAS", "RENTA", "FACTURAS", "TRABAJO"],
@@ -118,6 +124,7 @@
     },
     {
       "id": "tristeza",
+      "rapido": "Si tienes el corazón roto:",
       "titulo": "¿Tienes el corazón roto?",
       "gancho": { "antes": "¿Tienes el corazón ", "caja": "roto", "despues": "?" },
       "cargas": ["PÉRDIDA", "LÁGRIMAS", "DOLOR", "RECUERDOS"],

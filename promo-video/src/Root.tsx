@@ -6,6 +6,7 @@ import { ansiedad } from "./ensenanzas/episodios";
 import { Cansado } from "./cansado/Cansado";
 import { TOTAL_SEGUNDOS } from "./cansado/duraciones";
 import { CansadoFinal, Episodio } from "./cansado/final/Final";
+import { Rapido, duracionRapido } from "./cansado/final/Rapido";
 import { PerfilFoto } from "./cansado/Perfil";
 import episodiosJson from "./cansado/episodios/episodios.json";
 import { duracionEpisodio, IdEpisodio } from "./cansado/tiempo";
@@ -82,5 +83,18 @@ export const RemotionRoot: React.FC = () => (
         />
       )),
     )}
+    {/* Formato rápido (~11 s): Jesús habla desde el primer cuadro */}
+    {episodiosJson.episodios.map((ep, n) => (
+      <Composition
+        key={`${ep.id}-rapido`}
+        id={`R${n + 1}-${ep.id}`}
+        component={Rapido}
+        defaultProps={{ id: `${ep.id}-rapido` as IdEpisodio }}
+        durationInFrames={Math.round(duracionRapido(`${ep.id}-rapido` as IdEpisodio) * 30)}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+    ))}
   </>
 );

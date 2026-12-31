@@ -202,7 +202,15 @@ brillo(efectos, E.suelta + 2.3, 0.16); // la mochila llega a la estrella
 pop(efectos, E.ctaEscribe, 0.3); // "escribe AMÉN"
 
 // ---------- exportar ----------
+const N0 = Math.floor((linea.inicio ?? 0) * SR); // en la versión rápida, lo anterior a `inicio` no se guarda
+if (linea.inicio) {
+  golpeGrave(efectos, linea.inicio, 0.6, 80, 40, 0.8);
+  brillo(efectos, linea.inicio, 0.1);
+}
 function guardar(p, nombre, techo) {
+  p.L = p.L.subarray(N0);
+  p.R = p.R.subarray(N0);
+  const N = p.L.length;
   let pico = 0;
   for (let i = 0; i < N; i++) {
     p.L[i] = Math.tanh(p.L[i] * 1.2);
