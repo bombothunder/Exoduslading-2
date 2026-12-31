@@ -31,12 +31,11 @@ const Cara: React.FC<{ t: number; dormido: number; alerta: number }> = ({ t, dor
       {[-38, 38].map((x) => (
         <path key={x} d={`M ${x - 24} 24 Q ${x} 42 ${x + 24} 24`} stroke="#a8708a" strokeWidth={7} fill="none" opacity={0.75 * parpado} />
       ))}
-      <path d="M -94 22 C -98 92 -50 138 0 140 C 50 138 98 92 94 22 C 76 58 44 56 0 52 C -44 56 -76 58 -94 22 Z" fill={PELO} stroke={LINEA} strokeWidth={6} />
-      <path d="M -40 62 C -22 48 -8 52 0 60 C 8 52 22 48 40 62 C 20 72 8 70 0 68 C -8 70 -20 72 -40 62 Z" fill="#2a1810" />
+      <path d="M -92 34 C -88 92 -46 112 0 112 C 46 112 88 92 92 34 C 74 66 44 62 0 60 C -44 62 -74 66 -92 34 Z" fill="#8a6a5c" opacity={0.3} />
       {dormido > 0.5 ? (
-        <path d="M -22 82 Q 0 100 22 82" stroke="#e2a08a" strokeWidth={7} fill="none" />
+        <path d="M -22 82 Q 0 100 22 82" stroke="#7a3a30" strokeWidth={7} fill="none" />
       ) : (
-        <path d={`M -20 ${90 + Math.sin(t * 30) * 2} Q 0 ${76 + Math.sin(t * 26) * 2} 20 ${90 - Math.sin(t * 30) * 2}`} stroke="#e2a08a" strokeWidth={7} fill="none" />
+        <path d={`M -20 ${90 + Math.sin(t * 30) * 2} Q 0 ${76 + Math.sin(t * 26) * 2} 20 ${90 - Math.sin(t * 30) * 2}`} stroke="#7a3a30" strokeWidth={7} fill="none" />
       )}
       <path d="M -4 12 Q -14 36 6 38" stroke={SOMBRA} strokeWidth={7} fill="none" />
       {/* ojos */}

@@ -1,5 +1,5 @@
 import React from "react";
-import { random, useCurrentFrame, useVideoConfig } from "remotion";
+import { useCurrentFrame, useVideoConfig } from "remotion";
 import { ESCALA, JESUS_X, SUELO } from "../tiempo";
 
 // Jesús con más detalle que el de los videos anteriores: rostro con volumen, ojos con iris y párpados,
@@ -11,14 +11,13 @@ const TAMANO = 0.85;
 const lado = (s: number) => `scale(${s}, 1)`;
 
 const melena = (v: number) =>
-  `M 0 -524 C 4 -548 44 -552 66 -520 C 84 -494 78 -458 82 -428 C 86 -400 100 -384 94 -354 C 90 -334 102 -318 92 ${-300 + v} C 78 -306 70 -326 74 -348 C 78 -372 58 -390 57 -420 C 56 -452 58 -478 40 -498 C 26 -512 8 -512 0 -524 Z`;
+  `M 0 -524 C 6 -552 48 -554 70 -520 C 88 -492 74 -470 86 -444 C 100 -418 82 -402 94 -376 C 108 -350 88 -334 104 -306 C 114 -286 104 -270 ${88 + v} -262 C ${72 + v} -266 80 -286 70 -304 C 56 -328 78 -346 66 -370 C 52 -394 68 -410 58 -436 C 52 -456 60 -478 42 -498 C 28 -512 8 -512 0 -524 Z`;
 
 // Mechones que siguen la caída del pelo, a cada lado de la raya
 const MECHONES = Array.from({ length: 11 }, (_, i) => {
   const f = i / 10;
-  const x = 58 + f * 26;
   return {
-    d: `M ${4 + f * 10} ${-536 + f * 5} C ${36 + f * 18} ${-534 + f * 8} ${x - 4} ${-500 + f * 10} ${x - 2} ${-462} C ${x} ${-428} ${x - 12 + f * 8} ${-402} ${x + 2} ${-372} C ${x + 10} ${-350} ${x - 4 + f * 10} ${-332} ${x + 6} ${-312 + random(`m${i}`) * 14}`,
+    d: `M ${3 + f * 8} ${-534 + f * -4} C ${34 + f * 14} ${-540 + f * 6} ${50 + f * 26} ${-508 + f * 4} ${52 + f * 26} ${-482} C ${54 + f * 22} -462 ${58 + f * 24} -456 ${60 + f * 26} -438 C ${66 + f * 28} -416 ${54 + f * 26} -402 ${64 + f * 26} -378 C ${76 + f * 28} -350 ${62 + f * 26} -336 ${72 + f * 28} -308 C ${80 + f * 28} -290 ${76 + f * 26} -278 ${76 + f * 18} -264`,
     claro: i % 3 === 1,
   };
 });
@@ -65,6 +64,7 @@ const Ojo: React.FC<{ mira: number; abierto: number; baja: number }> = ({ mira, 
 const Mano = () => (
   <g stroke={LINEA} strokeWidth={2.6} strokeLinejoin="round">
     <path d="M -13 -14 C -17 0 -18 10 -14 20 C -13 32 -11 40 -8 40 C -5 40 -5 34 -4 28 C -3 38 -1 44 2 44 C 5 44 5 36 5 28 C 7 36 9 39 11 38 C 14 37 13 26 14 18 C 18 22 22 24 24 21 C 26 17 20 8 16 0 L 13 -14 Z" fill="url(#manoJ)" />
+    <ellipse cx={1} cy={8} rx={3.4} ry={4.6} fill="#8d3b2f" stroke="none" opacity={0.85} />
     <path d="M -4 27 L -4 16 M 5 27 L 4 15" fill="none" strokeWidth={1.8} stroke="#a5694a" />
   </g>
 );
@@ -132,9 +132,19 @@ export const JesusDetalle: React.FC<{ habla?: number[][]; mira?: number; baja?: 
 
         <circle cx={0} cy={-440} r={330} fill="url(#auraJD)" />
 
+        {/* aureola */}
+        <g opacity={0.92}>
+          <circle cx={0} cy={-466} r={122} fill="#ffe9a8" opacity={0.34} />
+          <circle cx={0} cy={-466} r={122} fill="none" stroke="#ffd76e" strokeWidth={7} />
+          <circle cx={0} cy={-466} r={111} fill="none" stroke="#fff3cf" strokeWidth={2.4} opacity={0.8} />
+          {Array.from({ length: 24 }, (_, i) => (
+            <line key={i} x1={0} y1={-132} x2={0} y2={i % 2 ? -146 : -158} transform={`translate(0, -466) rotate(${i * 15 + t * 3})`} stroke="#ffd76e" strokeWidth={3.6} strokeLinecap="round" opacity={0.75} />
+          ))}
+        </g>
+
         {/* pelo de atrás */}
         <path
-          d={`M -66 -470 C -92 -420 -76 -396 -96 -356 C -110 -326 -92 -306 -104 ${-284 + vaiven} C -60 -300 60 -300 104 ${-284 - vaiven} C 92 -306 110 -326 96 -356 C 76 -396 92 -420 66 -470 Z`}
+          d={`M -66 -470 C -94 -420 -78 -396 -98 -352 C -112 -320 -96 -300 -100 ${-268 + vaiven} C -50 -290 50 -290 100 ${-268 - vaiven} C 96 -300 112 -320 98 -352 C 78 -396 94 -420 66 -470 Z`}
           fill="#34200f"
           stroke={LINEA}
           strokeWidth={3.4}
