@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablero Entrégalo a Jesús</title>
+<meta name="claude:search" content="Tablero de contenido para una cuenta de videos cristianos cortos: calendario de publicaciones, ideas por etapa, creador de ideas con Claude y rutina semanal. Se planean fechas, se escriben guiones y se copia el prompt de cada video. Fondo azul noche con dorado. También: calendario editorial, content planner, kanban de videos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap">
+<style>
+:root{--bg:#141a45;--deep:#0d1233;--up:#222a63;--line:#3a4384;--ink:#fff8e9;--soft:#c3c7ea;--gold:#ffc95c;--rose:#ff9a8f;--mint:#9be0c4;--sky:#9cc4ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:linear-gradient(#0a0f2e,#2b3075);position:relative;overflow:hidden}
+header svg{position:absolute;right:0;bottom:0;height:100%;width:min(46%,420px)}
+header svg{mask-image:linear-gradient(90deg,transparent,#000 45%)}header .w{position:relative;padding-block:26px 20px}
+h1{font-size:clamp(28px,4.5vw,40px);line-height:1.05;margin:0 0 8px;font-weight:900}
+h2{font-size:22px;line-height:1.2;margin:0;font-weight:900}h3{font-size:17px;margin:0 0 6px;font-weight:900}
+p{margin:0 0 10px;max-width:68ch}.soft{color:var(--soft)}small{font-size:14px}
+#next{max-width:60%;margin:0}
+nav{background:var(--deep);position:sticky;top:0;z-index:3}
+nav .w{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:var(--soft);text-decoration:none;font-weight:700;padding:13px 14px;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--gold)}
+main{padding-block:22px 60px}section[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.bar h2{flex:1 1 200px}
+button,.b{font:700 16px Nunito,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--up);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--soft)}button.go{background:var(--gold);border-color:var(--gold);color:#1d1740}button.no{color:var(--rose)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+input,select,textarea{font:500 16px/1.4 Nunito,system-ui,sans-serif;width:100%;min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink)}
+textarea{min-height:88px;resize:vertical}label{display:block;font-weight:700;font-size:15px}label>*{margin-top:4px}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{background:var(--deep);border-radius:12px;padding:8px;min-height:138px;display:flex;flex-direction:column;gap:6px}
+.day.past{background:#11163b}.day.today{box-shadow:inset 0 0 0 2px var(--gold)}
+.dn{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:var(--soft)}
+.today .dn span{color:var(--gold)}
+.add{min-height:32px;min-width:32px;padding:0;border:0;background:none;color:var(--soft);font-size:20px}
+.pc{display:block;width:100%;text-align:left;min-height:44px;padding:8px 10px;border-radius:9px;border:0;line-height:1.25;font-size:15px;background:var(--up)}
+.pc small{display:block;font-size:13px;font-weight:700;opacity:.9}
+.s-publicado{background:var(--mint);color:#0b2a20}.s-programado{background:var(--gold);color:#1d1740}.s-video{background:var(--sky);color:#0d1c45}.s-guion{background:#ece4ff;color:#251a55}.s-idea{background:var(--up);color:var(--ink);outline:1px dashed #7f88c9;outline-offset:-1px}
+#board{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-items:start}
+.col{background:var(--deep);border-radius:14px;padding:12px}.col h3{display:flex;justify-content:space-between}
+.card{background:var(--up);border-radius:11px;padding:12px;margin-top:8px}.card p{margin:2px 0 8px;font-size:15px}
+.card .row{display:flex;gap:6px;flex-wrap:wrap}.card button{font-size:14px;padding:6px 12px;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips button{border-radius:99px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px}
+.f{display:grid;gap:12px}.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+ol{margin:0;padding:0;list-style:none}ol li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}ol b{color:var(--gold)}
+.cmd{display:flex;gap:10px;align-items:center;background:var(--deep);border-radius:12px;padding:10px 12px;margin-top:8px}.cmd span{flex:1}
+.hb{margin-top:10px}.hb i{display:block;height:12px;border-radius:6px;background:var(--gold);min-width:4px}
+dialog{width:min(720px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:18px}
+dialog::backdrop{background:#070a20cc}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:#1d1740;font-weight:700;border-radius:12px;padding:10px 16px;z-index:9;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px)}#toast[hidden]{display:none}
+#toast button{min-height:34px;padding:2px 12px}
+#wd{display:contents}#wd span{font-weight:700;font-size:14px;color:var(--soft);padding-left:8px}
+@media(max-width:860px){#cal{grid-template-columns:minmax(0,1fr)}#wd{display:none}.day{display:grid;grid-template-columns:92px minmax(0,1fr);min-height:0;align-items:start}.dn{min-height:44px}.day.past:not(:has(.pc)){display:none}.items{display:grid;gap:6px}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){header svg{width:34%;opacity:.8}#next{max-width:74%}h1{font-size:26px}}
+@media(min-width:861px){.items{display:grid;gap:6px}.dw{display:none}}
+</style></head><body>
+<header><svg viewBox="0 0 420 180" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><radialGradient id="h"><stop offset="0" stop-color="#fff6d8"/><stop offset=".18" stop-color="#ffd980" stop-opacity=".75"/><stop offset="1" stop-color="#ffc95c" stop-opacity="0"/></radialGradient></defs><circle cx="290" cy="66" r="110" fill="url(#h)"/><path d="M290 26l6 34 34 6-34 6-6 40-6-40-34-6 34-6z" fill="#fffbee"/><path d="M0 132q70-34 140-10t130-6 150 8v56H0z" fill="#1b2158"/><path d="M0 146h420v34H0z" fill="#39429a"/><path d="M262 150h56M248 159h84M268 168h44" stroke="#ffe2a0" stroke-width="4" stroke-linecap="round"/></svg>
+<div class="w"><h1>Entrégalo a Jesús</h1><p id="next">Cargando el calendario…</p></div></header>
+<nav aria-label="Secciones"><div class="w"><a href="#calendario">Calendario</a><a href="#ideas">Ideas</a><a href="#crear">Crear</a><a href="#rutina">Rutina</a></div></nav>
+<main class="w">
+<section id="v-calendario"><div class="bar"><h2 id="rango"></h2><button id="prev" aria-label="Semana anterior">←</button><button id="hoy">Hoy</button><button id="sig" aria-label="Semana siguiente">→</button><button class="go" id="nueva">Nueva pieza</button></div><div id="cal"></div><p class="soft" id="sync" style="margin-top:12px"></p></section>
+<section id="v-ideas" hidden><div class="bar"><h2>Ideas por etapa</h2><input id="q" type="search" placeholder="Buscar tema o versículo" aria-label="Buscar" style="flex:1 1 220px;width:auto"></div><div id="board"></div></section>
+<section id="v-crear" hidden><div class="two"><div><h2>Crear ideas nuevas</h2><p class="soft">Elige lo que vive la persona. Claude propone sin repetir los temas que ya están en el tablero.</p>
+<div class="f"><label>¿Qué está viviendo la persona?<input id="tema" placeholder="Ejemplo: perdió su trabajo"></label></div><div class="chips" id="chips"></div>
+<div class="f2"><label>Formato<select id="fmt"></select></label><label>Cantidad<select id="cant"><option>3</option><option>5</option><option>7</option></select></label></div>
+<div class="bar" style="margin-top:14px"><button class="go" id="gen">Crear ideas</button><button id="mano">Escribir a mano</button></div><p class="soft" id="gmsg" role="status"></p></div><div id="res"></div></div></section>
+<section id="v-rutina" hidden><div class="two"><div><h2>Rutina de la semana</h2><ol>
+<li><b>Domingo</b><span>Elige 7 ideas y ponles fecha. Alterna temas pesados con temas de esperanza.</span></li>
+<li><b>Lunes</b><span>Completa los guiones y revisa cada versículo en tu Biblia.</span></li>
+<li><b>Martes y miércoles</b><span>Copia el prompt de cada pieza y produce los videos.</span></li>
+<li><b>Jueves</b><span>Mira cada video completo con sonido. Después prográmalos en Blotato.</span></li>
+<li><b>Cada día</b><span>Responde comentarios la primera hora. Guarda como idea lo que la gente cuenta que está viviendo.</span></li>
+<li><b>Sábado</b><span>Anota vistas y guardados. Repite el formato que más se guarda.</span></li></ol></div>
+<div><h2>Pídeselo a Claude</h2><p class="soft">Copia y pega en el chat donde hacemos los videos.</p><div id="cmds"></div><h2 style="margin-top:26px">Lo que más se guarda</h2><div id="top"></div></div></div></section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><form id="form" class="f"><div class="bar" style="margin:0"><h2 id="dt">Pieza</h2><button type="button" id="cerrar">Cerrar</button></div>
+<div class="f2"><label>Tema<input id="f-tema" required></label><label>Etapa<select id="f-estado"></select></label></div>
+<div class="f2"><label>Fecha y hora<input id="f-fecha" type="datetime-local"></label><label>Formato<select id="f-formato"></select></label></div><small class="soft" id="lock"></small>
+<label>Gancho<input id="f-gancho" placeholder="Pregunta de hasta 7 palabras"></label>
+<div class="f2"><label>Versículo<input id="f-verso" placeholder="Libro capítulo:versículo"></label><label>Llamado final<input id="f-cierre"></label></div>
+<label>Texto del versículo<textarea id="f-versoTexto" placeholder="Pega el texto exacto de tu Biblia"></textarea></label>
+<label>Lo que dice Jesús (una frase por línea)<textarea id="f-jesus"></textarea></label>
+<label>Texto de la publicación<textarea id="f-texto"></textarea></label><label>Notas<textarea id="f-notas"></textarea></label>
+<div class="f2"><label>Vistas<input id="f-vistas" type="number" min="0" inputmode="numeric"></label><label>Guardados<input id="f-guardados" type="number" min="0" inputmode="numeric"></label></div>
+<div class="bar" style="margin:0"><button class="go">Guardar</button><button type="button" id="ai">Completar con Claude</button><button type="button" id="cp">Copiar prompt del video</button><button type="button" id="ct">Copiar publicación</button><button type="button" class="no" id="del">Eliminar</button></div><p class="soft" id="dmsg" role="status" style="margin:0"></p></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const EST={idea:'Idea',guion:'Guion listo',video:'Video listo',programado:'Programado',publicado:'Publicado'},KE=Object.keys(EST);
+const FMT={
+ jesus:['Jesús te habla','0-2 s: gancho completo en el primer cuadro y un golpe visual.\n2-6 s: 4 cargas concretas aparecen una por una, en sincronía con la voz.\n6-12 s: versículo en karaoke, palabras clave en recuadro dorado.\n12-13 s: corte a negro y silencio.\n13-22 s: lago de noche; Jesús abre los brazos y dice sus frases, lento y con pausas.\n22-25 s: silencio, solo música; las cargas vuelan a la estrella.\n25-30 s: llamado final en su cuarto, en paz.'],
+ nodijo:['Jesús NO dijo','0-2 s: gancho completo en el primer cuadro.\n2-7 s: el hombre vive el problema.\n7-11 s: "Jesús NO dijo:" y la mentira que la gente cree cae como un sello; se tacha con una X roja.\n11-12 s: corte a negro.\n12-21 s: Jesús dice sus frases, lento.\n21-26 s: versículo en karaoke.\n26-30 s: llamado final.'],
+ repite:['Repite conmigo','0-2 s: gancho completo en el primer cuadro.\n2-8 s: el problema, en 3 imágenes rápidas.\n8-14 s: versículo en karaoke.\n14-24 s: "Repite conmigo": acercamiento a la cara y oración de 2 líneas, con pausa para repetir.\n24-26 s: "Amén." y silencio.\n26-30 s: llamado final.'],
+ tres:['3 principios','0-3 s: gancho completo en el primer cuadro.\n3-5 s: "Quédate para el final".\n5-20 s: 3 principios de 5 s, cada uno con una acción del personaje.\n20-21 s: corte a negro.\n21-28 s: Jesús dice sus frases, lento; el versículo en pantalla.\n28-33 s: llamado final.'],
+ historia:['Historia con giro','0-3 s: gancho completo en el primer cuadro.\n3-15 s: el personaje toma una mala decisión y las cosas empeoran.\n15-18 s: llega al fondo; silencio.\n18-28 s: giro: Jesús ya estaba ahí desde el inicio. Dice sus frases.\n28-34 s: versículo en karaoke.\n34-40 s: llamado final.']};
+const CH=['Perdió su trabajo','Discute con su pareja','Su hijo está lejos de Dios','Se compara con otros','No puede dormir','Siente que Dios no responde','Perdió a un ser querido','Volvió a caer en lo mismo','Tiene que decidir algo grande','Está enfermo'];
+const CMD=['Lee mi Tablero Entrégalo a Jesús y haz los videos que están en «Guion listo».','Lee mi Tablero Entrégalo a Jesús y muéstrame los «Video listo» para aprobarlos antes de programarlos en Blotato.','Lee los comentarios de mis videos en TikTok y agrega 5 ideas nuevas a mi Tablero Entrégalo a Jesús.','Revisa los resultados de la semana en mi Tablero Entrégalo a Jesús y dime qué repetir y qué dejar.'];
+let P=[],L=[],db,sample,cur=null,res=[],ini,loaded=false,live='';
+const col=()=>db.collection('piezas');
+const lun=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
+const key=d=>d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
+const f=(d,o)=>new Intl.DateTimeFormat('es',o).format(d),hora=d=>f(d,{hour:'numeric',minute:'2-digit'}),cuando=d=>f(d,{weekday:'long',day:'numeric',month:'long'})+', '+hora(d);
+const toL=s=>{if(!s)return'';const d=new Date(s);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+ini=lun(new Date());
+let tt;const toast=(m,fn)=>{const t=$('toast');t.textContent=m;if(fn){const b=document.createElement('button');b.textContent='Deshacer';b.onclick=()=>{t.hidden=true;fn()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,fn?8000:3500)};
+const copy=async(s,m)=>{try{await navigator.clipboard.writeText(s);toast(m)}catch{toast('No se pudo copiar. Inténtalo de nuevo.')}};
+// Junta el tablero con lo que Blotato tiene de verdad (Blotato manda en fecha y estado)
+const all=()=>{const m=new Map(L.map(x=>[String(x.id),x])),out=P.map(p=>{const x=p.blotatoId&&m.get(String(p.blotatoId));if(!x)return p;m.delete(String(p.blotatoId));const s=x.state?.type;return{...p,fecha:x.postTime||p.fecha,estado:s==='published'?'publicado':s==='scheduled'?'programado':p.estado,fallo:s==='failed'}});
+ for(const x of m.values())out.push({id:'bl-'+x.id,solo:1,tema:String(x.text||'Publicación').split('\n')[0],texto:x.text,fecha:x.postTime,estado:x.state?.type==='published'?'publicado':x.state?.type==='scheduled'?'programado':'video',fallo:x.state?.type==='failed'});return out};
+const cal=()=>{const A=all().filter(p=>p.fecha).sort((a,b)=>new Date(a.fecha)-new Date(b.fecha)),by={};for(const p of A)(by[key(new Date(p.fecha))]??=[]).push(p);
+ const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());let h='<div id="wd">'+['lun','mar','mié','jue','vie','sáb','dom'].map(d=>`<span>${d}</span>`).join('')+'</div>',d;
+ for(let i=0;i<28;i++){d=new Date(ini);d.setDate(d.getDate()+i);const its=by[key(d)]||[];
+  h+=`<div class="day${d<t0?' past':''}${+d===+t0?' today':''}"><div class="dn"><span><span class="dw">${f(d,{weekday:'short'})} </span>${f(d,{day:'numeric',month:'short'})}</span>${d>=t0?`<button class="add" data-d="${+d}" aria-label="Agregar el ${f(d,{day:'numeric',month:'long'})}">+</button>`:''}</div><div class="items">${its.map(p=>`<button class="pc s-${KE.includes(p.estado)?p.estado:'idea'}" data-p="${esc(p.id)}">${esc(p.tema)}<small>${hora(new Date(p.fecha))} · ${p.fallo?'Falló en Blotato':p.privado?'Prueba privada':EST[p.estado]||'Idea'}</small></button>`).join('')}</div></div>`}
+ $('cal').innerHTML=h;$('rango').textContent=f(ini,{day:'numeric',month:'long'})+' al '+f(d,{day:'numeric',month:'long',year:'numeric'});
+ const n=A.find(p=>p.estado==='programado'&&new Date(p.fecha)>now),last=A.filter(p=>p.estado==='programado').pop();
+ $('next').textContent=!loaded?'Cargando el calendario…':n?`Próximo: ${n.tema}, ${cuando(new Date(n.fecha))}. Hay videos programados hasta el ${f(new Date(last.fecha),{day:'numeric',month:'long'})}.`:'No hay videos programados. Elige una idea y ponle fecha.';
+ $('sync').textContent=live+' Las horas se muestran en la zona horaria de este dispositivo.'};
+const board=()=>{const q=$('q').value.toLowerCase(),A=all().filter(p=>!q||(p.tema+' '+(p.verso||'')+' '+(p.gancho||'')).toLowerCase().includes(q)).sort((a,b)=>new Date(a.fecha||8e14)-new Date(b.fecha||8e14));
+ $('board').innerHTML=KE.map((e,i)=>{const c=A.filter(p=>p.estado===e);if(e==='publicado')c.reverse();return`<div class="col"><h3><span>${EST[e]}</span><span class="soft">${c.length}</span></h3>${c.map(p=>`<div class="card"><h3>${esc(p.tema)}</h3><p class="soft">${esc(p.gancho||'')}</p><p class="soft">${esc([p.verso,p.fecha&&f(new Date(p.fecha),{day:'numeric',month:'short'})].filter(Boolean).join(' · '))}</p><div class="row"><button data-p="${esc(p.id)}">Abrir</button>${i<2&&!p.solo?`<button data-av="${esc(p.id)}">Pasar a ${EST[KE[i+1]]}</button>`:''}</div></div>`).join('')||'<p class="soft">Nada en esta etapa.</p>'}</div>`}).join('')};
+const top=()=>{const A=P.filter(p=>p.vistas>0&&p.guardados>=0&&p.guardados!=null).map(p=>({...p,r:p.guardados/p.vistas*100})).sort((a,b)=>b.r-a.r).slice(0,6),m=A[0]?.r||1;$('top').innerHTML=A.map(p=>`<div class="hb">${esc(p.tema)}: ${p.r.toFixed(1)} % de quienes lo vieron<i style="width:${p.r/m*100}%"></i></div>`).join('')||'<p class="soft">Abre un video publicado y anota sus vistas y guardados. Aquí verás cuáles conviene repetir.</p>'};
+const draw=()=>{cal();board();top()};
+const save=async(id,o)=>{if(!db){toast('Sin conexión al tablero: no se guardó.');return false}try{await (P.some(p=>p.id===id)?col().doc(id).update(o):col().doc(id).set(o));return true}catch(e){toast('No se guardó. Revisa la conexión e inténtalo otra vez.');return false}};
+const nid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const CAM=['tema','estado','formato','gancho','verso','cierre','versoTexto','jesus','texto','notas','vistas','guardados'];
+const leer=()=>{const o={};for(const c of CAM)o[c]=$('f-'+c).value.trim();for(const c of['vistas','guardados'])o[c]=o[c]===''?null:+o[c];const v=$('f-fecha').value;o.fecha=v?new Date(v).toISOString():null;return o};
+const abrir=(p,val)=>{cur=p;const v=val||p;for(const c of CAM)$('f-'+c).value=v[c]??(c==='estado'?'idea':c==='formato'?'jesus':'');$('f-fecha').value=toL(v.fecha);const bl=!!(p.blotatoId||p.solo);$('f-fecha').disabled=$('f-estado').disabled=bl;$('lock').textContent=p.solo?'Esta publicación está en Blotato y todavía no en el tablero. Guárdala para agregarle notas y resultados.':bl?'La fecha y la etapa vienen de Blotato. Para moverla, pídeselo a Claude o cámbiala en Blotato.':'';$('dt').textContent=p.id&&!p.nuevo?'Editar pieza':'Nueva pieza';$('del').hidden=!!(p.nuevo||p.solo);$('del').textContent='Eliminar';$('dmsg').textContent='';if(!$('dlg').open)$('dlg').showModal()};
+const buscar=id=>all().find(p=>p.id===id);
+const prompt=o=>{const F=FMT[o.formato]||FMT.jesus;return`Crea un video animado vertical para TikTok e Instagram Reels con Remotion.
+1080x1920, 30 fps, MP4 H.264, en español. Cuenta: @entregaloajesus.
+
+TEMA: ${o.tema}
+FORMATO: ${F[0]}
+GANCHO: "${o.gancho||'(escríbelo como pregunta, máximo 7 palabras)'}"
+VERSÍCULO: ${o.verso||'(elige uno que responda al tema)'}${o.versoTexto?`\n"${o.versoTexto}"`:'\nUsa el texto exacto de la Reina-Valera 1909. Si no puedes verificarlo, avísame.'}
+LO QUE DICE JESÚS (paráfrasis, sin comillas ni cita bíblica):
+${o.jesus||'(3 frases cortas, en primera persona, con ternura)'}
+LLAMADO FINAL: ${o.cierre||'Escribe AMÉN, guárdalo y compártelo.'}${o.notas?`\nNOTAS: ${o.notas}`:''}
+
+GUION
+${F[1]}
+
+ESTILO
+- Animación 2D cálida, sombreado suave, trazo grueso, personajes de cabeza grande.
+- Hombre con barba y camisa de jean. Jesús con túnica blanca, faja dorada y pelo largo.
+- De azul noche a dorado; la luz crece hacia el final.
+- Texto grande, sans serif bold, máximo 7 palabras por pantalla, salvo el versículo.
+- Deja libres el 15% de arriba, el 20% de abajo y el borde derecho.
+
+SONIDO
+- Voz masculina en español latino, cálida y natural. Lenta cuando habla Jesús.
+- Música y efectos originales. La música baja cuando hay voz.
+
+ANTES DE ENTREGAR
+- Muéstrame una imagen de cada escena y espera mi aprobación.
+- Revisa que ningún texto se corte ni tape las caras.
+- No uses personajes, música ni clips de otros.
+- Entrega el MP4 y la portada. No publiques nada sin mi permiso.`};
+const REG=`Escribes para @entregaloajesus, videos cristianos animados de 30 segundos en español neutro (tú). Lo que funciona: gancho en forma de pregunta de máximo 7 palabras, Jesús habla en primera persona con ternura en 3 frases cortas (paráfrasis, nunca como cita bíblica), y un llamado a escribir AMÉN, guardar y compartir. No prometas sanidad, dinero ni resultados. No uses culpa ni miedo para pedir comentarios. Da solo la referencia del versículo, real y pertinente en su contexto, sin citar su texto.`;
+const CAMPOS='"tema" (1 a 4 palabras), "gancho", "verso" (Libro capítulo:versículo), "jesus" (3 frases separadas por \\n), "cierre", "texto" (publicación de 3 líneas más 5 hashtags)';
+const err=e=>e?.code==='rate_limited'?'Claude está ocupado. Espera un minuto e inténtalo otra vez.':e?.code==='not_granted'?'Falta tu permiso para usar Claude en esta página.':'No salió esta vez. Inténtalo de nuevo.';
+const verRes=()=>{$('res').innerHTML=res.length?'<h2>Propuestas</h2><p class="soft">Revisa cada versículo en tu Biblia antes de producir.</p>'+res.map((r,i)=>`<div class="card"><h3>${esc(r.tema)}</h3><p>${esc(r.gancho)}</p><p class="soft">${esc(r.verso)}</p><p class="soft" style="white-space:pre-line">${esc(r.jesus)}</p><div class="row"><button data-g="${i}" ${r.ok?'disabled':''}>${r.ok?'Guardada':'Guardar en Ideas'}</button></div></div>`).join(''):'<h2>Formatos que usamos</h2>'+Object.values(FMT).map(x=>`<div class="card"><h3>${x[0]}</h3><p class="soft" style="white-space:pre-line">${x[1]}</p></div>`).join('')};
+const str=x=>Array.isArray(x)?x.join('\n'):String(x??'');
+$('gen').onclick=async()=>{if(!sample){$('gmsg').textContent='Claude no está disponible en esta vista. Usa «Escribir a mano».';return}const b=$('gen');b.disabled=true;$('gmsg').textContent='Claude está pensando las ideas…';const fm=$('fmt').value;
+ try{const r=await sample.json(`${REG}\n\nPropón ${$('cant').value} ideas para el formato «${FMT[fm][0]}».\nSituación: ${$('tema').value.trim()||'elige situaciones cotidianas distintas entre sí'}.\nNo repitas estos temas ni versículos: ${all().map(p=>p.tema+(p.verso?' ('+p.verso+')':'')).join('; ')}.\nResponde solo con un arreglo JSON de objetos con: ${CAMPOS}.`,{cache:false});
+ const a=Array.isArray(r)?r:r?.ideas;if(!Array.isArray(a)||!a.length)throw 0;res=a.map(x=>({tema:str(x.tema),gancho:str(x.gancho),verso:str(x.verso),jesus:str(x.jesus),cierre:str(x.cierre),texto:str(x.texto),formato:fm,estado:'idea'}));$('gmsg').textContent='';verRes()}catch(e){$('gmsg').textContent=err(e)}b.disabled=false};
+$('ai').onclick=async()=>{if(!sample){$('dmsg').textContent='Claude no está disponible en esta vista.';return}const o=leer(),p=cur,b=$('ai');if(!o.tema){$('dmsg').textContent='Escribe primero el tema.';return}b.disabled=true;$('dmsg').textContent='Claude está completando lo que falta…';
+ try{const r=await sample.json(`${REG}\n\nCompleta esta pieza (formato «${FMT[o.formato][0]}»), coherente con lo ya escrito: ${JSON.stringify({tema:o.tema,gancho:o.gancho,verso:o.verso,jesus:o.jesus,cierre:o.cierre,texto:o.texto})}\nResponde solo con un objeto JSON con: ${CAMPOS}.`,{cache:false});
+ if(cur===p&&$('dlg').open){for(const c of['gancho','verso','jesus','cierre','texto'])if(!$('f-'+c).value.trim())$('f-'+c).value=str(r[c]);$('dmsg').textContent='Listo. Solo llené lo vacío. Revisa el versículo y guarda.'}}catch(e){if(cur===p)$('dmsg').textContent=err(e)}b.disabled=false};
+$('form').onsubmit=async e=>{e.preventDefault();const o=leer();let id=cur.id;if(cur.solo){o.blotatoId=id.slice(3);id='b'+o.blotatoId}else if(cur.nuevo)id=nid();if(await save(id,o)){$('dlg').close();toast('Guardado')}};
+$('del').onclick=async()=>{const b=$('del');if(b.textContent==='Eliminar'){b.textContent='Confirmar eliminación';if(cur.blotatoId)$('dmsg').textContent='Se borra del tablero, no de Blotato.';return}const{id,...o}=P.find(p=>p.id===cur.id)||{};if(!id||!db)return;try{await col().doc(id).delete();$('dlg').close();toast('Pieza eliminada',()=>save(id,o))}catch{toast('No se pudo eliminar.')}};
+$('cerrar').onclick=()=>$('dlg').close();
+$('cp').onclick=()=>copy(prompt(leer()),'Prompt copiado');$('ct').onclick=()=>{const t=$('f-texto').value.trim();t?copy(t,'Publicación copiada'):$('dmsg').textContent='Falta escribir el texto de la publicación.'};
+$('nueva').onclick=$('mano').onclick=()=>abrir({nuevo:1,tema:$('v-crear').hidden?'':$('tema').value,formato:$('fmt').value});
+const mover=n=>{ini=new Date(ini);ini.setDate(ini.getDate()+n);cal()};$('prev').onclick=()=>mover(-7);$('sig').onclick=()=>mover(7);$('hoy').onclick=()=>{ini=lun(new Date());cal()};
+$('q').oninput=board;
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.p){const p=buscar(d.p);p&&abrir(p)}else if(d.d){const x=new Date(+d.d);x.setHours(20);abrir({nuevo:1,fecha:x.toISOString()})}
+ else if(d.av){const p=buscar(d.av);if(!p)return;b.disabled=true;const n=KE[KE.indexOf(p.estado)+1];if(await save(p.id,{estado:n}))toast(`${p.tema}: ${EST[n]}`,()=>save(p.id,{estado:p.estado}));b.disabled=false}
+ else if(d.g){const r=res[+d.g],{ok,...o}=r;b.disabled=true;if(await save(nid(),o)){r.ok=1;toast('Guardada en Ideas')}verRes()}
+ else if(d.c)copy(CMD[+d.c],'Copiado');else if(d.t){$('tema').value=d.t;$('tema').focus()}});
+const ruta=()=>{const v=['calendario','ideas','crear','rutina'],h=v.includes(location.hash.slice(1))?location.hash.slice(1):v[0];for(const x of v)$('v-'+x).hidden=x!==h;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')};
+addEventListener('hashchange',ruta);ruta();
+const op=Object.entries(FMT).map(([v,x])=>`<option value="${v}">${x[0]}</option>`).join('');$('fmt').innerHTML=$('f-formato').innerHTML=op;$('f-estado').innerHTML=KE.map(v=>`<option value="${v}">${EST[v]}</option>`).join('');
+$('chips').innerHTML=CH.map(c=>`<button data-t="${c}">${c}</button>`).join('');$('cmds').innerHTML=CMD.map((c,i)=>`<div class="cmd"><span>${c}</span><button data-c="${i}">Copiar</button></div>`).join('');
+verRes();draw();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({t:$('tema').value,fm:$('fmt').value,res,d:$('dlg').open?{cur,v:leer()}:null}));
+const vuelve=s=>{if(!s)return;if(s.t)$('tema').value=s.t;if(s.fm)$('fmt').value=s.fm;if(s.res?.length){res=s.res;verRes()}if(s.d)abrir(s.d.cur,s.d.v)};hot?.ready?hot.ready(vuelve):vuelve(hot?.data);
+(async()=>{const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+ use('sample').then(s=>sample=s);
+ use('mcp').then(m=>{if(!m){live='Sin conexión con Blotato en esta vista: se muestra lo guardado en el tablero.';cal();return}
+  const a=new Date(),z=new Date();a.setHours(0,0,0,0);z.setHours(0,0,0,0);a.setDate(a.getDate()-30);z.setDate(z.getDate()+60);
+  try{m.watchTool('Blotato MCP','blotato_list_posts',{since:a.toISOString(),until:z.toISOString(),limit:250},ev=>{let p=ev?.result?.payload;try{if(typeof p==='string')p=JSON.parse(p);if(!p?.items)p=JSON.parse(ev.result.content.find(c=>c.type==='text').text)}catch{}
+   if(ev?.type==='data'&&Array.isArray(p?.items)){L=p.items.filter(x=>x.account?.name==='entregaloajesus');live='Conectado a Blotato: fechas y estados al día.'}else live='Blotato no respondió: se muestra lo último guardado.';draw()})}catch{live='Blotato no respondió: se muestra lo último guardado.';cal()}});
+ const no=()=>{if(!loaded){loaded=true;$('next').textContent='No se pudo abrir el tablero guardado. Vuelve a cargar la página.'}},tm=setTimeout(no,10000);
+ db=await use('db');if(!db){clearTimeout(tm);no();return}
+ col().onSnapshot(s=>{clearTimeout(tm);loaded=true;P=s.docs.map(d=>({...d.data(),id:d.id}));draw()},()=>{clearTimeout(tm);no()});
+})();
+}</script></body></html>

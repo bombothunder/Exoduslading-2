@@ -1,3 +1,6 @@
 *.mov
 *.mp4
 *.zip
+
+# Pistas de música/efectos de la serie: se regeneran con node promo-video/scripts/make-audio-final.mjs
+promo-video/public/eps/*/*.wav
