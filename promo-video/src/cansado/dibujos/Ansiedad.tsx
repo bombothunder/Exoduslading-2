@@ -4,7 +4,7 @@ import { COLORES } from "../estilo";
 import lineas from "../episodios/lineas.json";
 import { Estrellas, Luna } from "../escenarios/Cielo";
 import { Clip } from "../final/Clip";
-import { Jesus } from "../Jesus";
+import { JesusDetalle } from "./JesusDetalle";
 import { CARGAS, E, IdEpisodio, JESUS_X, k, suave, SUELO } from "../tiempo";
 
 // Ansiedad: insomnio visto desde arriba, con los pensamientos girando sobre la cama.
@@ -187,8 +187,15 @@ const Lado: React.FC<{ t: number; dormido: number; alba: number }> = ({ t, dormi
     <g clipPath="url(#vidrioA)">
       <rect x={130} y={640} width={820} height={760} fill="url(#cieloA)" />
       <Estrellas semilla="ansiedad" cantidad={46} x0={130} x1={950} y0={660} hasta={1300} />
+      {[[260, 1130, 210], [720, 1080, 250], [520, 1190, 300], [880, 1200, 180]].map(([x, y, w], i) => (
+        <g key={i} transform={`translate(${Math.sin(t * 0.3 + i) * 14}, 0)`} fill={i % 2 ? "#f3a9a4" : "#c58bc0"} opacity={0.55}>
+          <ellipse cx={x} cy={y} rx={w * 0.6} ry={15} />
+          <ellipse cx={x + w * 0.12} cy={y - 14} rx={w * 0.3} ry={17} />
+        </g>
+      ))}
       <Luna id="lunaA" x={270} y={960} r={56} />
-      <path d="M 130 1290 Q 300 1210 480 1280 T 950 1240 V 1400 H 130 Z" fill="#171a4c" />
+      <path d="M 130 1290 Q 300 1210 480 1280 T 950 1240 V 1400 H 130 Z" fill="#3a3172" />
+      <path d="M 130 1330 Q 360 1270 560 1325 T 950 1300 V 1400 H 130 Z" fill="#241f56" />
     </g>
     <path d="M 130 1360 V 1060 A 410 410 0 0 1 950 1060 V 1360 Z" fill="none" stroke="#6a5aa6" strokeWidth={22} />
     <rect x={90} y={1350} width={900} height={34} rx={10} fill="#7a69b8" />
@@ -223,8 +230,10 @@ const Defs = () => (
       <stop offset="1" stopColor="#3d3678" />
     </linearGradient>
     <linearGradient id="cieloA" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stopColor="#0f1545" />
-      <stop offset="1" stopColor="#3a4aa0" />
+      <stop offset="0" stopColor="#101a5c" />
+      <stop offset="0.45" stopColor="#4a4fb0" />
+      <stop offset="0.75" stopColor="#d8839a" />
+      <stop offset="1" stopColor="#ffc987" />
     </linearGradient>
   </defs>
 );
@@ -234,9 +243,9 @@ const Lienzo: React.FC<{ children: React.ReactNode; transform?: string }> = ({ c
   </svg>
 );
 // Coloca a Jesús con los pies en (x, y) y el tamaño dado
-const JesusEn: React.FC<{ x: number; y: number; z: number; habla: number[][] }> = ({ x, y, z, habla }) => (
+const JesusEn: React.FC<{ x: number; y: number; z: number; habla: number[][]; mira?: number; baja?: number; brazos?: [number, number] }> = ({ x, y, z, ...resto }) => (
   <AbsoluteFill style={{ transformOrigin: "0 0", transform: `translate(${x - JESUS_X * z}px, ${y - SUELO * z}px) scale(${z})` }}>
-    <Jesus habla={habla} deFrente />
+    <JesusDetalle {...resto} />
   </AbsoluteFill>
 );
 const zoom = (z: number, cx: number, cy: number, giro = 0) => `translate(${cx} ${cy}) rotate(${giro}) scale(${z}) translate(${-cx} ${-cy})`;
@@ -318,7 +327,7 @@ const Escena: React.FC = () => {
 
   // 4: primer plano de Jesús
   if (t < E.entrego) {
-    const z = 2.5 + 0.12 * (t - c);
+    const z = 2.75 + 0.14 * (t - c);
     return (
       <AbsoluteFill>
         <Lienzo transform={zoom(1.6, 540, 1200)}><Defs /><Lado t={t} dormido={0} alba={1} /></Lienzo>
@@ -359,7 +368,7 @@ const Escena: React.FC = () => {
   return (
     <AbsoluteFill style={{ transformOrigin: "0 0", transform: `translate(${430 * (1 - z)}px, ${1560 * (1 - z)}px) scale(${z})` }}>
       <Lienzo><Defs /><Lado t={t} dormido={1} alba={1} /></Lienzo>
-      <JesusEn x={740} y={1810} z={1.45} habla={[]} />
+      <JesusEn x={740} y={1810} z={1.45} habla={[]} mira={-0.9} baja={1} brazos={[62, 14]} />
       <Lienzo>
         <CamaLado t={t} dormido={1} alerta={0} />
         {[0, 1, 2].map((i) => {
