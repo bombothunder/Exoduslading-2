@@ -76,7 +76,7 @@ export const EscenaSoledad: React.FC = () => {
           <Gente t={t} />
           <Banco />
           <Persona t={t} x={540} y={1770} z={1.5} sentado brazos={[6, 6]} cabeza={-4} mira={[0, 0.8]} aspecto={YO} />
-          <Gente t={t} frente opacity={0.94} />
+          <Gente t={t + 0.4} frente opacity={0.94} />
         </Lienzo>
       );
     const d = t - m.corte;
