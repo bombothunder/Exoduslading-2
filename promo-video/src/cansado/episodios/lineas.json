@@ -1979,5 +1979,86 @@
         "en": 19.84
       }
     ]
+  },
+  "nuevo-rapido": {
+    "total": 27.1,
+    "inicio": 14.39,
+    "habla": [
+      [
+        14.41,
+        16.87
+      ],
+      [
+        17.07,
+        18.97
+      ],
+      [
+        19.17,
+        20.71
+      ]
+    ],
+    "eventos": {
+      "corto": true,
+      "caida": 0,
+      "cargas": [
+        1.74,
+        2.47,
+        3.23,
+        3.93
+      ],
+      "versiculo": 4.79,
+      "quedate": 4.09,
+      "versoVoz": 4.94,
+      "versoFin": 11.29,
+      "noDijo": 11.44,
+      "sello": 11.74,
+      "tachado": 11.94,
+      "negro": 12.24,
+      "lago": 12.59,
+      "medio": [
+        14.39,
+        16.95,
+        19.05
+      ],
+      "camina": 16.95,
+      "noTeToca": 19.05,
+      "entrego": 20.81,
+      "repite": 20.61,
+      "entregoVoz": 20.91,
+      "entregoFin": 23.94,
+      "vuelan": 21.61,
+      "suelta": 23.74,
+      "amen": 25.39,
+      "acorde": 25.44,
+      "cuarto": 29.1,
+      "ctaPregunta": 24.24,
+      "ctaEscribe": 24.24,
+      "ctaEnvia": 24.24,
+      "guardalo": 24.24,
+      "ctaCuenta": 24.24,
+      "cta": 24.24
+    },
+    "voz": [
+      {
+        "archivo": "eps/nuevo/08.mp3",
+        "en": 14.41
+      },
+      {
+        "archivo": "eps/nuevo/09.mp3",
+        "en": 17.07
+      },
+      {
+        "archivo": "eps/nuevo/10.mp3",
+        "en": 19.17
+      },
+      {
+        "archivo": "eps/nuevo/11.mp3",
+        "en": 20.91
+      },
+      {
+        "archivo": "voz2/17-cta-corto.mp3",
+        "en": 24.29
+      }
+    ]
   }
 }

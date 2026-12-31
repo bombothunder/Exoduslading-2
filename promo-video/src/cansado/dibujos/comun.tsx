@@ -15,7 +15,7 @@ export const momentos = () => {
 export const paso = (t: number, desde: number, dur: number) => suave(k(t, [[desde, 0], [desde + dur, 1]]));
 export const azar = (s: string, min: number, max: number) => min + random(s) * (max - min);
 
-export type Aspecto = { piel: string; sombra: string; pelo: string; luz: string; peinado: "corto" | "rizado" | "largo" | "canoso"; camisa: string; camisaSombra: string; pantalon: string };
+export type Aspecto = { piel: string; sombra: string; pelo: string; luz: string; peinado: "corto" | "rizado" | "largo" | "canoso" | "mechones"; camisa: string; camisaSombra: string; pantalon: string };
 const BASE: Aspecto = { piel: "#eab48c", sombra: "#d0956d", pelo: "#3a2418", luz: "#6a4632", peinado: "corto", camisa: "#4a74b8", camisaSombra: "#33568f", pantalon: "#2c3357" };
 
 type PropsCara = { t: number; dormido?: number; alerta?: number; animo?: number; llanto?: number; mira?: [number, number]; aspecto?: Partial<Aspecto> };
@@ -31,6 +31,7 @@ export const Cara: React.FC<PropsCara> = ({ t, dormido = 0, alerta = 0, animo = 
   return (
     <g strokeLinecap="round" strokeLinejoin="round">
       {A.peinado === "largo" && <path d="M -112 -40 C -132 60 -120 130 -96 170 L 96 170 C 120 130 132 60 112 -40 Z" fill={A.pelo} stroke={LINEA} strokeWidth={6} />}
+      {A.peinado === "mechones" && [-1, 1].map((s) => <path key={s} transform={`scale(${s}, 1)`} d="M 40 -120 C 128 -100 134 30 126 110 C 122 170 142 200 118 232 C 96 246 70 226 72 190 C 76 130 84 60 60 0 Z" fill={A.pelo} stroke={LINEA} strokeWidth={6} />)}
       {[-98, 98].map((x) => (
         <ellipse key={x} cx={x} cy={8} rx={18} ry={26} fill={A.sombra} stroke={LINEA} strokeWidth={5} />
       ))}
@@ -42,7 +43,7 @@ export const Cara: React.FC<PropsCara> = ({ t, dormido = 0, alerta = 0, animo = 
       {[-56, 56].map((x) => (
         <ellipse key={x} cx={x} cy={38} rx={18} ry={11} fill="#e8705f" opacity={0.12 + 0.28 * contento} />
       ))}
-      <path d="M -92 34 C -88 92 -46 112 0 112 C 46 112 88 92 92 34 C 74 66 44 62 0 60 C -44 62 -74 66 -92 34 Z" fill="#8a6a5c" opacity={A.peinado === "largo" ? 0 : 0.26} />
+      <path d="M -92 34 C -88 92 -46 112 0 112 C 46 112 88 92 92 34 C 74 66 44 62 0 60 C -44 62 -74 66 -92 34 Z" fill="#8a6a5c" opacity={A.peinado === "largo" || A.peinado === "mechones" ? 0 : 0.26} />
       {A.peinado === "canoso" && <path d="M 0 54 C -14 46 -40 50 -50 70 C -34 74 -14 72 0 64 C 14 72 34 74 50 70 C 40 50 14 46 0 54 Z" fill={A.pelo} stroke={LINEA} strokeWidth={4} />}
       {contento > 0.5 ? (
         dormido > 0.5 ? (
@@ -69,7 +70,8 @@ export const Cara: React.FC<PropsCara> = ({ t, dormido = 0, alerta = 0, animo = 
             <path d={`M ${x - 24} -2 Q ${x} 16 ${x + 24} -2`} stroke={LINEA} strokeWidth={7} fill="none" />
           )}
           <g transform={x < 0 ? undefined : "scale(-1, 1)"}>
-            <path d={`M -66 ${-46 + 4 * contento} Q -40 ${-62 - 2 * contento} -14 ${-60 + 14 * contento}`} stroke={A.peinado === "canoso" ? "#8f8f9c" : A.pelo} strokeWidth={13} fill="none" />
+            <path d={`M -66 ${-46 + 4 * contento} Q -40 ${-62 - 2 * contento} -14 ${-60 + 14 * contento}`} stroke={A.peinado === "canoso" ? "#8f8f9c" : A.pelo} strokeWidth={A.peinado === "mechones" ? 8 : 13} fill="none" />
+            {A.peinado === "mechones" && parpado > 0.15 && <path d="M -62 -14 l -14 -8 M -58 -24 l -11 -12" stroke={LINEA} strokeWidth={5} />}
           </g>
         </g>
       ))}

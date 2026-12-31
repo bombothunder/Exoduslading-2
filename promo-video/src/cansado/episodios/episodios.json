@@ -141,6 +141,56 @@
       ],
       "oracion": { "texto": "Señor, sana mi corazón.", "clave": "corazón" },
       "envia": "y envíaselo a alguien que está sufriendo"
+    },
+    {
+      "id": "nuevo",
+      "soloRapido": true,
+      "rapido": "Si crees que ya es tarde:",
+      "titulo": "¿Sientes que ya es tarde para cambiar?",
+      "gancho": {
+        "antes": "¿Sientes que ya es ",
+        "caja": "tarde para cambiar",
+        "despues": "?"
+      },
+      "cargas": [
+        "FRACASOS",
+        "ERRORES",
+        "PASADO",
+        "MIEDO"
+      ],
+      "versiculo": {
+        "texto": "“De modo que si alguno está en Cristo, nueva criatura es: las cosas viejas pasaron; he aquí todas son hechas nuevas.”",
+        "cita": "2 Corintios 5:17",
+        "claves": [
+          "Cristo",
+          "nueva",
+          "nuevas"
+        ]
+      },
+      "mentira": "“Ya es\ntarde para ti.”",
+      "medio": [
+        {
+          "etiqueta": "Jesús te dice:",
+          "antes": "“Tu pasado ",
+          "caja": "no decide",
+          "despues": " a dónde vas.”"
+        },
+        {
+          "antes": "“Ven. ",
+          "caja": "Empieza conmigo",
+          "despues": ".”"
+        },
+        {
+          "antes": "“Yo hago ",
+          "caja": "todo nuevo",
+          "despues": ".”"
+        }
+      ],
+      "oracion": {
+        "texto": "Jesús, hoy quiero empezar de nuevo contigo.",
+        "clave": "nuevo"
+      },
+      "envia": "y envíaselo a alguien que necesita otra oportunidad"
     }
   ],
   "voces": {
@@ -200,7 +250,8 @@
         "mentira": "«Tienes que estar bien siempre».",
         "jesus": ["Hijo… puedes llorar conmigo.", "Yo también lloré.", "No te voy a soltar."],
         "oracion": "Señor… sana mi corazón."
-      }
+      },
+      "nuevo": {"_nota": "Voz gratis hecha acá mismo (Piper es_MX claude). Jesús: tono 0.72. La oración la dice ella.", "jesus": ["Tu pasado no decide a dónde vas.", "Ven. Empieza conmigo.", "Yo hago todo nuevo."], "oracion": "Jesús, hoy quiero empezar de nuevo contigo."}
     }
   }
 }

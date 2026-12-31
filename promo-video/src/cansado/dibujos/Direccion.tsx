@@ -21,6 +21,7 @@ const AIRE: Record<string, { color: string; n: number; vx: number; vy: number; f
   soledad: { color: "#ffe6a6", n: 14, vx: -1500, vy: 0, forma: "raya" },
   culpa: { color: "#ffe9b0", n: 30, vx: 26, vy: -46, forma: "punto" },
   dinero: { color: "#fffaf0", n: 10, vx: 120, vy: 620, forma: "papel" },
+  nuevo: { color: "#ffd9a0", n: 14, vx: 900, vy: 0, forma: "raya" },
   tristeza: { color: "#cfe3ff", n: 12, vx: -40, vy: 240, forma: "gota" },
 };
 const FORMAS = {

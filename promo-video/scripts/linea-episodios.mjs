@@ -172,6 +172,11 @@ const construirRapido = (ep, corta) => {
 
 const lineas = {};
 for (const ep of datos.episodios) {
+  if (ep.soloRapido) {
+    // Solo existe la versión rápida: no usa nada de lo anterior a `inicio`
+    lineas[`${ep.id}-rapido`] = construirRapido(ep, lineas["culpa-30"]);
+    continue;
+  }
   if (ep.lineaFija) {
     // Larga: mismos tiempos del corte final ya aprobado
     const e = fija.eventos;

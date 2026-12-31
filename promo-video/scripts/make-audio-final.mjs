@@ -240,6 +240,16 @@ if (ID.endsWith("-rapido")) {
     for (let t = o; t < jesus - 0.1; t += 0.4) { golpeGrave(efectos, t, 0.6, 80, 38, 0.3); soplo(t, 0.22, 500, 200, 0.4); }
     for (let n = 0; n < 6; n++) golpeGrave(efectos, vuelan - 0.1 + n * 0.17, 0.75 - n * 0.1, 75, 34, 0.35); // la roca rueda
   }
+  if (ID === "nuevo-rapido") {
+    const motor = (t0, len, f, g) => { let fase = 0; add(efectos, t0, len, (x) => { fase += (2 * Math.PI * (f + 4 * Math.sin(x * 9))) / SR; return (Math.sin(fase) + 0.6 * Math.sin(2 * fase) + 0.35 * Math.sin(3 * fase)) * Math.min(1, x * 6) * Math.min(1, (len - x) * 6); }, 0, g); };
+    motor(o, jesus - o, 62, 0.13); // acelera de noche
+    soplo(o, jesus - o, 400, 1500, 0.34);
+    add(efectos, jesus - 0.28, 0.4, (x) => Math.sin(2 * Math.PI * (1150 - 500 * x) * x) * (0.6 + 0.4 * Math.sin(x * 260)) * Math.exp(-x * 5), 0, 0.12); // frenada
+    [0, 0.05, 0.13].forEach((d, n) => golpeGrave(efectos, vuelan + d, 0.7 - n * 0.15, 150, 55, 0.3)); // la barrera se rompe
+    for (let n = 0; n < 6; n++) campana(efectos, vuelan + 0.4 + n * 0.16, [84, 86, 89, 91, 93, 96][n], 0.07, n % 2 ? 0.5 : -0.5);
+    motor(E.cta, DUR - E.cta - 0.1, 48, 0.05);
+    soplo(E.cta, DUR - E.cta, 700, 1800, 0.18);
+  }
   if (ID === "tristeza-rapido") {
     golpeGrave(efectos, o + 0.12, 0.8, 120, 40, 0.5);
     for (let n = 0; n < 12; n++) add(efectos, o + 0.12 + n * 0.045, 0.3, (x) => Math.sin(2 * Math.PI * (2300 + ((n * 977) % 2600)) * x) * Math.exp(-x * 18), n % 2 ? 0.6 : -0.6, 0.09); // cristal

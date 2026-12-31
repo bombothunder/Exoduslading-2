@@ -15,6 +15,7 @@ import { EscenaSoledad } from "./cansado/dibujos/Soledad";
 import { EscenaCulpa } from "./cansado/dibujos/Culpa";
 import { EscenaDinero } from "./cansado/dibujos/Dinero";
 import { EscenaTristeza } from "./cansado/dibujos/Tristeza";
+import { EscenaNuevo } from "./cansado/dibujos/Nuevo";
 import { PerfilFoto } from "./cansado/Perfil";
 import episodiosJson from "./cansado/episodios/episodios.json";
 import { duracionEpisodio, IdEpisodio } from "./cansado/tiempo";
@@ -28,7 +29,11 @@ const DIBUJOS: Record<string, React.FC> = {
   culpa: dibujo("culpa-rapido", EscenaCulpa),
   dinero: dibujo("dinero-rapido", EscenaDinero),
   tristeza: dibujo("tristeza-rapido", EscenaTristeza),
+  nuevo: dibujo("nuevo-rapido", EscenaNuevo),
 };
+
+// Episodios con versión larga y corta; "nuevo" solo tiene la rápida dibujada
+const COMPLETOS = episodiosJson.episodios.filter((ep) => !("soloRapido" in ep));
 
 const TOTAL = duracionEpisodio("cansancio");
 
@@ -88,7 +93,7 @@ export const RemotionRoot: React.FC = () => (
     />
     <Composition id="PerfilFoto" component={PerfilFoto} defaultProps={{ escala: 2.1, cx: 800, cy: 1215 }} durationInFrames={Math.round(TOTAL * 30)} fps={30} width={1080} height={1080} />
     {/* Serie @entregaloajesus: un episodio por día (datos en src/cansado/episodios/episodios.json) */}
-    {episodiosJson.episodios.flatMap((ep, n) =>
+    {COMPLETOS.flatMap((ep, n) =>
       [ep.id, `${ep.id}-30`].map((id) => (
         <Composition
           key={id}
@@ -115,7 +120,7 @@ export const RemotionRoot: React.FC = () => (
       />
     ))}
     {/* Rápidos con clip propio: una historia distinta por tema */}
-    {episodiosJson.episodios.map((ep, n) => (
+    {COMPLETOS.map((ep, n) => (
       <Composition
         key={`${ep.id}-clip`}
         id={`C${n + 1}-${ep.id}`}
@@ -128,7 +133,7 @@ export const RemotionRoot: React.FC = () => (
       />
     ))}
     {/* Formato rápido (~11 s): Jesús habla desde el primer cuadro */}
-    {episodiosJson.episodios.map((ep, n) => (
+    {COMPLETOS.map((ep, n) => (
       <Composition
         key={`${ep.id}-rapido`}
         id={`R${n + 1}-${ep.id}`}
