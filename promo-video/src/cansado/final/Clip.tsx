@@ -11,7 +11,11 @@ import { Bloque, Caja, Frase, Karaoke, Pop } from "./Textos";
 // Con `escena`, en vez del clip usa un dibujo hecho con código (mismos tiempos absolutos que las letras).
 export const Clip: React.FC<{ id: IdEpisodio; escena?: React.FC }> = ({ id, escena: Escena }) => {
   const { fps } = useVideoConfig();
-  const l = lineas[id] as unknown as { inicio: number; voz: { archivo: string; en: number }[] };
+  const l = lineas[id] as unknown as { inicio: number; total: number; habla: number[][]; eventos: { entregoVoz: number; entregoFin: number }; voz: { archivo: string; en: number }[] };
+  // 1 mientras alguien habla: música y efectos bajan para que la voz se entienda
+  const tramos = [...l.habla, [l.eventos.entregoVoz, l.eventos.entregoFin], [l.voz[l.voz.length - 1].en, l.total - 0.3]];
+  const hayVoz = (t: number) =>
+    Math.max(0, ...tramos.map(([a, b]) => Math.min(1, Math.max(0, Math.min((t + l.inicio - a) / 0.08 + 1, (b - t - l.inicio) / 0.2 + 1)))));
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       {Escena ? (
@@ -25,11 +29,11 @@ export const Clip: React.FC<{ id: IdEpisodio; escena?: React.FC }> = ({ id, esce
       <Sequence from={-Math.round(l.inicio * fps)}>
         <Letras id={id} />
       </Sequence>
-      <Audio src={staticFile(`eps/${id}/musica.wav`)} volume={0.42} />
-      <Audio src={staticFile(`eps/${id}/efectos.wav`)} volume={0.45} />
+      <Audio src={staticFile(`eps/${id}/musica.wav`)} volume={(f) => 0.42 - 0.36 * hayVoz(f / fps)} />
+      <Audio src={staticFile(`eps/${id}/efectos.wav`)} volume={(f) => 0.45 - 0.37 * hayVoz(f / fps)} />
       {l.voz.map((v) => (
         <Sequence key={v.archivo} from={Math.round((v.en - l.inicio) * fps)} layout="none">
-          <Audio src={staticFile(v.archivo)} />
+          <Audio src={staticFile(v.archivo)} volume={1.6} />
         </Sequence>
       ))}
     </AbsoluteFill>

@@ -28,14 +28,14 @@ const Montana: React.FC<{ avance: number; dia: number }> = ({ avance, dia }) => 
     </g>
   </>
 );
-const Roca: React.FC<{ x: number; y: number; z: number; giro?: number }> = ({ x, y, z, giro = 0 }) => (
+const Roca: React.FC<{ x: number; y: number; z: number; giro?: number; bajos?: boolean }> = ({ x, y, z, giro = 0, bajos }) => (
   <g transform={`translate(${x}, ${y}) rotate(${giro}) scale(${z})`} strokeLinejoin="round">
     <path d="M -290 40 L -250 -130 L -110 -230 L 70 -244 L 230 -150 L 300 20 L 220 170 L 30 214 L -180 180 Z" fill="#8a8590" stroke={LINEA} strokeWidth={9} />
     <path d="M -250 -130 L -110 -230 L 70 -244 L 10 -150 L -150 -90 Z" fill="#b4aebb" />
     <path d="M 230 -150 L 300 20 L 220 170 L 30 214 L 170 60 Z" fill="#676270" />
     <path d="M -210 60 L -140 90 L -120 150 M 90 -120 L 130 -60 L 110 -20" stroke="#4d4955" strokeWidth={8} fill="none" strokeLinecap="round" />
     {CARGAS.slice(0, 4).map((c, i) => (
-      <text key={c} x={[-110, 112, -60, 40][i]} y={[-70, -104, 24, 122][i] + 20} textAnchor="middle" transform={`rotate(${[-7, 6, 5, -6][i]})`} fontFamily="Inter, sans-serif" fontWeight={900} fontSize={56} fill="#fff" stroke={LINEA} strokeWidth={10} paintOrder="stroke">{c}</text>
+      (!bajos || i > 2) && <text key={c} x={[-110, 112, -60, 40][i]} y={[-70, -104, 24, 122][i] + 20} textAnchor="middle" transform={`rotate(${[-7, 6, 5, -6][i]})`} fontFamily="Inter, sans-serif" fontWeight={900} fontSize={56} fill="#fff" stroke={LINEA} strokeWidth={10} paintOrder="stroke">{c}</text>
     ))}
   </g>
 );
@@ -71,7 +71,7 @@ export const EscenaCansancio: React.FC = () => {
       <Lienzo transform={zoom(1 + 0.08 * d, 540, 1250, 5 + esfuerzo)}>
         <Montana avance={1.2} dia={0} />
         <Persona t={t} x={540} y={2700 + 16 * d} z={3.1} giro={2} alerta={0.72} mira={[0, 1]} aspecto={YO} />
-        <Roca x={560} y={960 + Math.sin(t * 40) * 5 + 22 * d} z={1.5} />
+        <Roca x={560} y={960 + Math.sin(t * 40) * 5 + 22 * d} z={1.5} bajos />
         {[0, 1, 2, 3].map((i) => {
           const p = (d * 1.4 + i * 0.25) % 1;
           return <path key={i} d="M 0 -26 Q 20 8 0 20 Q -20 8 0 -26" fill="#a9e0ff" stroke="#4d9bcb" strokeWidth={5} transform={`translate(${[250, 830, 210, 870][i]}, ${1290 + 330 * p}) scale(1.2)`} opacity={1 - p * 0.6} />;

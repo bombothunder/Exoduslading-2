@@ -85,7 +85,7 @@ export const EscenaSoledad: React.FC = () => {
         <Estacion tren={u * 2600} color={0} />
         <Gente t={t} v={1.3} />
         <Persona t={t} x={540} y={2620} z={3.2} llanto={1} mira={[Math.sin(d * 9), 0.2]} aspecto={YO} />
-        <g opacity={0.8}><Gente t={t} frente v={1.5} /></g>
+        <g opacity={k(d, [[0.05, 0.8], [0.25, 0]])}><Gente t={t} frente v={1.5} /></g>
       </Lienzo>
     );
   }

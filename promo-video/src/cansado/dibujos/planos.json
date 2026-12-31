@@ -341,19 +341,6 @@
 "entra": "golpe"
 },
 {
-"ancla": "vuelan",
-"mas": 1.05,
-"x": 540,
-"y": 1360,
-"z": 1.12,
-"rx": -12,
-"ry": 10,
-"rz": -2,
-"z2": 1.16,
-"rz2": 0,
-"entra": "barrido"
-},
-{
 "ancla": "cta",
 "mas": 0,
 "x": 560,
