@@ -201,6 +201,16 @@ golpeGrave(efectos, E.suelta + 0.3, 0.45, 60, 40, 0.9);
 brillo(efectos, E.suelta + 2.3, 0.16); // la mochila llega a la estrella
 pop(efectos, E.ctaEscribe, 0.3); // "escribe AMÉN"
 
+if (ID === "ansiedad-rapido") {
+  // relojes que se aceleran y celular que vibra, hasta que Jesús lo frena todo
+  const fin = E.medio[1];
+  for (let t = linea.inicio + 0.05, n = 0, paso = 0.2; t < fin - 0.05; t += paso, paso = Math.max(0.07, paso * 0.92), n++) {
+    ruido(efectos, t, 0.03, { desde: n % 2 ? 2500 : 4200, hasta: n % 2 ? 2000 : 3600, forma: (x) => 1 - x, g: 0.55, pan: n % 2 ? 0.5 : -0.5 });
+  }
+  [0.35, 1.25].forEach((d) => add(efectos, linea.inicio + d, 0.32, (t) => Math.sign(Math.sin(2 * Math.PI * 150 * t)) * (Math.sin(2 * Math.PI * 24 * t) > 0 ? 1 : 0.2) * 0.5, 0.3, 0.12));
+  golpeGrave(efectos, fin, 0.8, 75, 34, 1); // silencio de golpe
+}
+
 // ---------- exportar ----------
 const N0 = Math.floor((linea.inicio ?? 0) * SR); // en la versión rápida, lo anterior a `inicio` no se guarda
 if (linea.inicio) {

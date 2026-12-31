@@ -7,12 +7,19 @@ import { Bloque, Caja, Frase, Karaoke, Pop } from "./Textos";
 
 // Rápido con clip propio: cada tema tiene su historia, su lugar y su estilo (public/clips/<tema>.mp4).
 // Voces, música y tiempos son los de `<tema>-rapido`; el sonido del clip no se usa.
-export const Clip: React.FC<{ id: IdEpisodio }> = ({ id }) => {
+// Con `escena`, en vez del clip usa un dibujo hecho con código (mismos tiempos absolutos que las letras).
+export const Clip: React.FC<{ id: IdEpisodio; escena?: React.FC }> = ({ id, escena: Escena }) => {
   const { fps } = useVideoConfig();
   const l = lineas[id] as unknown as { inicio: number; voz: { archivo: string; en: number }[] };
   return (
     <AbsoluteFill style={{ background: "#000" }}>
+      {Escena ? (
+        <Sequence from={-Math.round(l.inicio * fps)}>
+          <ConEpisodio id={id}><Escena /></ConEpisodio>
+        </Sequence>
+      ) : (
       <OffthreadVideo muted src={staticFile(`clips/${id.replace("-rapido", "")}.mp4`)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      )}
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.4) 30%, rgba(0,0,0,0) 48%)" }} />
       <Sequence from={-Math.round(l.inicio * fps)}>
         <Letras id={id} />
@@ -26,6 +33,13 @@ export const Clip: React.FC<{ id: IdEpisodio }> = ({ id }) => {
       ))}
     </AbsoluteFill>
   );
+};
+
+// Deja cargados los tiempos y textos del episodio antes de dibujar lo de adentro
+const ConEpisodio: React.FC<{ id: IdEpisodio; children: React.ReactElement }> = ({ id, children }) => {
+  useCurrentFrame();
+  usarEpisodio(id);
+  return React.cloneElement(children);
 };
 
 const Letras: React.FC<{ id: IdEpisodio }> = ({ id }) => {

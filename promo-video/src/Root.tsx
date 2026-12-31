@@ -8,6 +8,7 @@ import { TOTAL_SEGUNDOS } from "./cansado/duraciones";
 import { CansadoFinal, Episodio } from "./cansado/final/Final";
 import { Rapido, duracionRapido } from "./cansado/final/Rapido";
 import { Clip } from "./cansado/final/Clip";
+import { DibujoAnsiedad } from "./cansado/dibujos/Ansiedad";
 import { PerfilFoto } from "./cansado/Perfil";
 import episodiosJson from "./cansado/episodios/episodios.json";
 import { duracionEpisodio, IdEpisodio } from "./cansado/tiempo";
@@ -84,6 +85,15 @@ export const RemotionRoot: React.FC = () => (
         />
       )),
     )}
+    {/* Rápidos dibujados con código, cada uno con su propia escena */}
+    <Composition
+      id="D3-ansiedad"
+      component={DibujoAnsiedad}
+      durationInFrames={Math.round(duracionRapido("ansiedad-rapido" as IdEpisodio) * 30)}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
     {/* Rápidos con clip propio: una historia distinta por tema */}
     {episodiosJson.episodios.map((ep, n) => (
       <Composition
